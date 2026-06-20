@@ -1,0 +1,86 @@
+[
+  {
+    "lat": 13.008202,
+    "lon": 77.695342,
+    "n": 3143,
+    "named_fraction": 0.0,
+    "evening_share": 0.022
+  },
+  {
+    "lat": 12.934068,
+    "lon": 77.690719,
+    "n": 3116,
+    "named_fraction": 0.0,
+    "evening_share": 0.0
+  },
+  {
+    "lat": 13.070592,
+    "lon": 77.587737,
+    "n": 2851,
+    "named_fraction": 0.0,
+    "evening_share": 0.0039
+  },
+  {
+    "lat": 13.035355,
+    "lon": 77.589049,
+    "n": 2811,
+    "named_fraction": 0.0,
+    "evening_share": 0.005
+  },
+  {
+    "lat": 12.933458,
+    "lon": 77.691028,
+    "n": 2621,
+    "named_fraction": 0.0,
+    "evening_share": 0.0
+  },
+  {
+    "lat": 13.184338,
+    "lon": 77.679774,
+    "n": 2581,
+    "named_fraction": 0.0,
+    "evening_share": 0.0167
+  },
+  {
+    "lat": 13.071403,
+    "lon": 77.588185,
+    "n": 2468,
+    "named_fraction": 0.0,
+    "evening_share": 0.0008
+  },
+  {
+    "lat": 13.012284,
+    "lon": 77.554472,
+    "n": 2292,
+    "named_fraction": 0.0,
+    "evening_share": 0.0065
+  },
+  {
+    "lat": 13.007742,
+    "lon": 77.57114,
+    "n": 2162,
+    "named_fraction": 0.0,
+    "evening_share": 0.0116
+  },
+  {
+    "lat": 13.009456,
+    "lon": 77.554558,
+    "n": 1982,
+    "named_fraction": 0.119,
+    "evening_share": 0.0015
+  },
+  {
+    "lat": 13.012062,
+    "lon": 77.552515,
+    "n": 1882,
+    "named_fraction": 0.004,
+    "evening_share": 0.0106
+  },
+  {
+    "lat": 13.000422,
+    "lon": 77.677149,
+    "n": 1808,
+    "named_fraction": 0.0,
+    "evening_share": 0.0
+  }
+]

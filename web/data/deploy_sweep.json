@@ -1,0 +1,1703 @@
+[
+  {
+    "budget": 0,
+    "baseline": {
+      "officers_used": 0,
+      "recovered_vhr": 0.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 0,
+      "shifts": 0
+    },
+    "pravaha": {
+      "officers_used": 0,
+      "recovered_vhr": 0.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 0,
+      "shifts": 0
+    },
+    "uplift_pct": 0.0,
+    "extra_vhr": 0.0
+  },
+  {
+    "budget": 1,
+    "baseline": {
+      "officers_used": 1,
+      "recovered_vhr": 44.3,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 1,
+      "shifts": 1
+    },
+    "pravaha": {
+      "officers_used": 1,
+      "recovered_vhr": 76.2,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 1,
+      "shifts": 1
+    },
+    "uplift_pct": 72.0,
+    "extra_vhr": 31.9
+  },
+  {
+    "budget": 2,
+    "baseline": {
+      "officers_used": 2,
+      "recovered_vhr": 354.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 1,
+      "shifts": 1
+    },
+    "pravaha": {
+      "officers_used": 2,
+      "recovered_vhr": 354.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 1,
+      "shifts": 1
+    },
+    "uplift_pct": 0.0,
+    "extra_vhr": 0.0
+  },
+  {
+    "budget": 3,
+    "baseline": {
+      "officers_used": 3,
+      "recovered_vhr": 849.6,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 1,
+      "shifts": 1
+    },
+    "pravaha": {
+      "officers_used": 3,
+      "recovered_vhr": 849.6,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 1,
+      "shifts": 1
+    },
+    "uplift_pct": 0.0,
+    "extra_vhr": 0.0
+  },
+  {
+    "budget": 4,
+    "baseline": {
+      "officers_used": 4,
+      "recovered_vhr": 893.9,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 2,
+      "shifts": 2
+    },
+    "pravaha": {
+      "officers_used": 4,
+      "recovered_vhr": 925.8,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 2,
+      "shifts": 2
+    },
+    "uplift_pct": 3.6,
+    "extra_vhr": 31.9
+  },
+  {
+    "budget": 5,
+    "baseline": {
+      "officers_used": 5,
+      "recovered_vhr": 1203.6,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 2,
+      "shifts": 2
+    },
+    "pravaha": {
+      "officers_used": 5,
+      "recovered_vhr": 1203.6,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 2,
+      "shifts": 2
+    },
+    "uplift_pct": 0.0,
+    "extra_vhr": 0.0
+  },
+  {
+    "budget": 6,
+    "baseline": {
+      "officers_used": 6,
+      "recovered_vhr": 1478.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 2,
+      "shifts": 2
+    },
+    "pravaha": {
+      "officers_used": 6,
+      "recovered_vhr": 1478.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 2,
+      "shifts": 2
+    },
+    "uplift_pct": 0.0,
+    "extra_vhr": 0.0
+  },
+  {
+    "budget": 7,
+    "baseline": {
+      "officers_used": 7,
+      "recovered_vhr": 1522.3,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 3,
+      "shifts": 3
+    },
+    "pravaha": {
+      "officers_used": 7,
+      "recovered_vhr": 1554.2,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 3,
+      "shifts": 3
+    },
+    "uplift_pct": 2.1,
+    "extra_vhr": 31.9
+  },
+  {
+    "budget": 8,
+    "baseline": {
+      "officers_used": 8,
+      "recovered_vhr": 1832.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 3,
+      "shifts": 3
+    },
+    "pravaha": {
+      "officers_used": 8,
+      "recovered_vhr": 1832.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 3,
+      "shifts": 3
+    },
+    "uplift_pct": 0.0,
+    "extra_vhr": 0.0
+  },
+  {
+    "budget": 9,
+    "baseline": {
+      "officers_used": 9,
+      "recovered_vhr": 1961.2,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 3,
+      "shifts": 3
+    },
+    "pravaha": {
+      "officers_used": 9,
+      "recovered_vhr": 2064.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 3,
+      "shifts": 3
+    },
+    "uplift_pct": 5.2,
+    "extra_vhr": 102.8
+  },
+  {
+    "budget": 10,
+    "baseline": {
+      "officers_used": 10,
+      "recovered_vhr": 2005.5,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 4,
+      "shifts": 4
+    },
+    "pravaha": {
+      "officers_used": 10,
+      "recovered_vhr": 2140.2,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 4,
+      "shifts": 4
+    },
+    "uplift_pct": 6.7,
+    "extra_vhr": 134.7
+  },
+  {
+    "budget": 11,
+    "baseline": {
+      "officers_used": 11,
+      "recovered_vhr": 2315.2,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 4,
+      "shifts": 4
+    },
+    "pravaha": {
+      "officers_used": 11,
+      "recovered_vhr": 2418.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 4,
+      "shifts": 4
+    },
+    "uplift_pct": 4.4,
+    "extra_vhr": 102.8
+  },
+  {
+    "budget": 12,
+    "baseline": {
+      "officers_used": 12,
+      "recovered_vhr": 2547.2,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 4,
+      "shifts": 4
+    },
+    "pravaha": {
+      "officers_used": 12,
+      "recovered_vhr": 2494.2,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 5,
+      "shifts": 5
+    },
+    "uplift_pct": -2.1,
+    "extra_vhr": -53.0
+  },
+  {
+    "budget": 13,
+    "baseline": {
+      "officers_used": 13,
+      "recovered_vhr": 2591.5,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 5,
+      "shifts": 5
+    },
+    "pravaha": {
+      "officers_used": 13,
+      "recovered_vhr": 2730.7,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 5,
+      "shifts": 5
+    },
+    "uplift_pct": 5.4,
+    "extra_vhr": 139.2
+  },
+  {
+    "budget": 14,
+    "baseline": {
+      "officers_used": 14,
+      "recovered_vhr": 2901.2,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 5,
+      "shifts": 5
+    },
+    "pravaha": {
+      "officers_used": 14,
+      "recovered_vhr": 2901.2,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 5,
+      "shifts": 5
+    },
+    "uplift_pct": 0.0,
+    "extra_vhr": 0.0
+  },
+  {
+    "budget": 15,
+    "baseline": {
+      "officers_used": 15,
+      "recovered_vhr": 2945.5,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 6,
+      "shifts": 6
+    },
+    "pravaha": {
+      "officers_used": 15,
+      "recovered_vhr": 2977.4,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 6,
+      "shifts": 6
+    },
+    "uplift_pct": 1.1,
+    "extra_vhr": 31.9
+  },
+  {
+    "budget": 16,
+    "baseline": {
+      "officers_used": 16,
+      "recovered_vhr": 3087.2,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 6,
+      "shifts": 6
+    },
+    "pravaha": {
+      "officers_used": 16,
+      "recovered_vhr": 3213.9,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 6,
+      "shifts": 6
+    },
+    "uplift_pct": 4.1,
+    "extra_vhr": 126.7
+  },
+  {
+    "budget": 17,
+    "baseline": {
+      "officers_used": 17,
+      "recovered_vhr": 3267.8,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 6,
+      "shifts": 6
+    },
+    "pravaha": {
+      "officers_used": 17,
+      "recovered_vhr": 3290.1,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 7,
+      "shifts": 7
+    },
+    "uplift_pct": 0.7,
+    "extra_vhr": 22.3
+  },
+  {
+    "budget": 18,
+    "baseline": {
+      "officers_used": 18,
+      "recovered_vhr": 3312.1,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 7,
+      "shifts": 7
+    },
+    "pravaha": {
+      "officers_used": 18,
+      "recovered_vhr": 3467.3,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 7,
+      "shifts": 7
+    },
+    "uplift_pct": 4.7,
+    "extra_vhr": 155.2
+  },
+  {
+    "budget": 19,
+    "baseline": {
+      "officers_used": 19,
+      "recovered_vhr": 3453.8,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 7,
+      "shifts": 7
+    },
+    "pravaha": {
+      "officers_used": 19,
+      "recovered_vhr": 3543.5,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 8,
+      "shifts": 8
+    },
+    "uplift_pct": 2.6,
+    "extra_vhr": 89.7
+  },
+  {
+    "budget": 20,
+    "baseline": {
+      "officers_used": 20,
+      "recovered_vhr": 3498.1,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 8,
+      "shifts": 8
+    },
+    "pravaha": {
+      "officers_used": 20,
+      "recovered_vhr": 3681.3,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 8,
+      "shifts": 8
+    },
+    "uplift_pct": 5.2,
+    "extra_vhr": 183.2
+  },
+  {
+    "budget": 21,
+    "baseline": {
+      "officers_used": 21,
+      "recovered_vhr": 3566.6,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 8,
+      "shifts": 8
+    },
+    "pravaha": {
+      "officers_used": 21,
+      "recovered_vhr": 3833.9,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 8,
+      "shifts": 8
+    },
+    "uplift_pct": 7.5,
+    "extra_vhr": 267.3
+  },
+  {
+    "budget": 22,
+    "baseline": {
+      "officers_used": 22,
+      "recovered_vhr": 3610.9,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 9,
+      "shifts": 9
+    },
+    "pravaha": {
+      "officers_used": 22,
+      "recovered_vhr": 3910.1,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 9,
+      "shifts": 9
+    },
+    "uplift_pct": 8.3,
+    "extra_vhr": 299.2
+  },
+  {
+    "budget": 23,
+    "baseline": {
+      "officers_used": 23,
+      "recovered_vhr": 3879.3,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 9,
+      "shifts": 9
+    },
+    "pravaha": {
+      "officers_used": 23,
+      "recovered_vhr": 4047.9,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 9,
+      "shifts": 9
+    },
+    "uplift_pct": 4.3,
+    "extra_vhr": 168.6
+  },
+  {
+    "budget": 24,
+    "baseline": {
+      "officers_used": 24,
+      "recovered_vhr": 3923.6,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 10,
+      "shifts": 10
+    },
+    "pravaha": {
+      "officers_used": 24,
+      "recovered_vhr": 4124.1,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 10,
+      "shifts": 10
+    },
+    "uplift_pct": 5.1,
+    "extra_vhr": 200.5
+  },
+  {
+    "budget": 25,
+    "baseline": {
+      "officers_used": 25,
+      "recovered_vhr": 4077.7,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 10,
+      "shifts": 10
+    },
+    "pravaha": {
+      "officers_used": 25,
+      "recovered_vhr": 4246.3,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 10,
+      "shifts": 10
+    },
+    "uplift_pct": 4.1,
+    "extra_vhr": 168.6
+  },
+  {
+    "budget": 26,
+    "baseline": {
+      "officers_used": 26,
+      "recovered_vhr": 4122.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 11,
+      "shifts": 11
+    },
+    "pravaha": {
+      "officers_used": 26,
+      "recovered_vhr": 4322.5,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 11,
+      "shifts": 11
+    },
+    "uplift_pct": 4.9,
+    "extra_vhr": 200.5
+  },
+  {
+    "budget": 27,
+    "baseline": {
+      "officers_used": 27,
+      "recovered_vhr": 4291.7,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 11,
+      "shifts": 11
+    },
+    "pravaha": {
+      "officers_used": 27,
+      "recovered_vhr": 4433.6,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 11,
+      "shifts": 11
+    },
+    "uplift_pct": 3.3,
+    "extra_vhr": 141.9
+  },
+  {
+    "budget": 28,
+    "baseline": {
+      "officers_used": 28,
+      "recovered_vhr": 4336.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 12,
+      "shifts": 12
+    },
+    "pravaha": {
+      "officers_used": 28,
+      "recovered_vhr": 4509.8,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 12,
+      "shifts": 12
+    },
+    "uplift_pct": 4.0,
+    "extra_vhr": 173.8
+  },
+  {
+    "budget": 29,
+    "baseline": {
+      "officers_used": 29,
+      "recovered_vhr": 4479.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 12,
+      "shifts": 12
+    },
+    "pravaha": {
+      "officers_used": 29,
+      "recovered_vhr": 4619.6,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 12,
+      "shifts": 12
+    },
+    "uplift_pct": 3.1,
+    "extra_vhr": 140.6
+  },
+  {
+    "budget": 30,
+    "baseline": {
+      "officers_used": 30,
+      "recovered_vhr": 4523.3,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 13,
+      "shifts": 13
+    },
+    "pravaha": {
+      "officers_used": 30,
+      "recovered_vhr": 4695.8,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 13,
+      "shifts": 13
+    },
+    "uplift_pct": 3.8,
+    "extra_vhr": 172.5
+  },
+  {
+    "budget": 31,
+    "baseline": {
+      "officers_used": 31,
+      "recovered_vhr": 4732.4,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 13,
+      "shifts": 13
+    },
+    "pravaha": {
+      "officers_used": 31,
+      "recovered_vhr": 4758.7,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 14,
+      "shifts": 14
+    },
+    "uplift_pct": 0.6,
+    "extra_vhr": 26.3
+  },
+  {
+    "budget": 32,
+    "baseline": {
+      "officers_used": 32,
+      "recovered_vhr": 4776.7,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 14,
+      "shifts": 14
+    },
+    "pravaha": {
+      "officers_used": 32,
+      "recovered_vhr": 4890.7,
+      "evening_vhr": 271.1,
+      "evening_officers": 3,
+      "junction_count": 12,
+      "shifts": 13
+    },
+    "uplift_pct": 2.4,
+    "extra_vhr": 114.0
+  },
+  {
+    "budget": 33,
+    "baseline": {
+      "officers_used": 33,
+      "recovered_vhr": 4833.4,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 14,
+      "shifts": 14
+    },
+    "pravaha": {
+      "officers_used": 33,
+      "recovered_vhr": 4966.9,
+      "evening_vhr": 271.1,
+      "evening_officers": 3,
+      "junction_count": 13,
+      "shifts": 14
+    },
+    "uplift_pct": 2.8,
+    "extra_vhr": 133.5
+  },
+  {
+    "budget": 34,
+    "baseline": {
+      "officers_used": 34,
+      "recovered_vhr": 4877.7,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 15,
+      "shifts": 15
+    },
+    "pravaha": {
+      "officers_used": 34,
+      "recovered_vhr": 5029.8,
+      "evening_vhr": 271.1,
+      "evening_officers": 3,
+      "junction_count": 14,
+      "shifts": 15
+    },
+    "uplift_pct": 3.1,
+    "extra_vhr": 152.1
+  },
+  {
+    "budget": 35,
+    "baseline": {
+      "officers_used": 35,
+      "recovered_vhr": 4956.4,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 15,
+      "shifts": 15
+    },
+    "pravaha": {
+      "officers_used": 35,
+      "recovered_vhr": 5102.0,
+      "evening_vhr": 271.1,
+      "evening_officers": 3,
+      "junction_count": 14,
+      "shifts": 15
+    },
+    "uplift_pct": 2.9,
+    "extra_vhr": 145.6
+  },
+  {
+    "budget": 36,
+    "baseline": {
+      "officers_used": 36,
+      "recovered_vhr": 5000.7,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 16,
+      "shifts": 16
+    },
+    "pravaha": {
+      "officers_used": 36,
+      "recovered_vhr": 5164.9,
+      "evening_vhr": 271.1,
+      "evening_officers": 3,
+      "junction_count": 15,
+      "shifts": 16
+    },
+    "uplift_pct": 3.3,
+    "extra_vhr": 164.2
+  },
+  {
+    "budget": 37,
+    "baseline": {
+      "officers_used": 37,
+      "recovered_vhr": 5011.6,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 16,
+      "shifts": 16
+    },
+    "pravaha": {
+      "officers_used": 37,
+      "recovered_vhr": 5235.7,
+      "evening_vhr": 271.1,
+      "evening_officers": 3,
+      "junction_count": 15,
+      "shifts": 16
+    },
+    "uplift_pct": 4.5,
+    "extra_vhr": 224.1
+  },
+  {
+    "budget": 38,
+    "baseline": {
+      "officers_used": 38,
+      "recovered_vhr": 5055.9,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 17,
+      "shifts": 17
+    },
+    "pravaha": {
+      "officers_used": 38,
+      "recovered_vhr": 5298.6,
+      "evening_vhr": 271.1,
+      "evening_officers": 3,
+      "junction_count": 16,
+      "shifts": 17
+    },
+    "uplift_pct": 4.8,
+    "extra_vhr": 242.7
+  },
+  {
+    "budget": 39,
+    "baseline": {
+      "officers_used": 39,
+      "recovered_vhr": 5068.2,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 17,
+      "shifts": 17
+    },
+    "pravaha": {
+      "officers_used": 39,
+      "recovered_vhr": 5346.2,
+      "evening_vhr": 271.1,
+      "evening_officers": 3,
+      "junction_count": 17,
+      "shifts": 18
+    },
+    "uplift_pct": 5.5,
+    "extra_vhr": 278.0
+  },
+  {
+    "budget": 40,
+    "baseline": {
+      "officers_used": 40,
+      "recovered_vhr": 5112.5,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 18,
+      "shifts": 18
+    },
+    "pravaha": {
+      "officers_used": 40,
+      "recovered_vhr": 5436.2,
+      "evening_vhr": 471.6,
+      "evening_officers": 6,
+      "junction_count": 15,
+      "shifts": 17
+    },
+    "uplift_pct": 6.3,
+    "extra_vhr": 323.7
+  },
+  {
+    "budget": 41,
+    "baseline": {
+      "officers_used": 41,
+      "recovered_vhr": 5201.9,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 18,
+      "shifts": 18
+    },
+    "pravaha": {
+      "officers_used": 41,
+      "recovered_vhr": 5499.1,
+      "evening_vhr": 471.6,
+      "evening_officers": 6,
+      "junction_count": 16,
+      "shifts": 18
+    },
+    "uplift_pct": 5.7,
+    "extra_vhr": 297.2
+  },
+  {
+    "budget": 42,
+    "baseline": {
+      "officers_used": 42,
+      "recovered_vhr": 5246.2,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 19,
+      "shifts": 19
+    },
+    "pravaha": {
+      "officers_used": 42,
+      "recovered_vhr": 5546.7,
+      "evening_vhr": 471.6,
+      "evening_officers": 6,
+      "junction_count": 17,
+      "shifts": 19
+    },
+    "uplift_pct": 5.7,
+    "extra_vhr": 300.5
+  },
+  {
+    "budget": 43,
+    "baseline": {
+      "officers_used": 43,
+      "recovered_vhr": 5320.5,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 19,
+      "shifts": 19
+    },
+    "pravaha": {
+      "officers_used": 43,
+      "recovered_vhr": 5624.3,
+      "evening_vhr": 471.6,
+      "evening_officers": 6,
+      "junction_count": 17,
+      "shifts": 19
+    },
+    "uplift_pct": 5.7,
+    "extra_vhr": 303.8
+  },
+  {
+    "budget": 44,
+    "baseline": {
+      "officers_used": 44,
+      "recovered_vhr": 5364.8,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 20,
+      "shifts": 20
+    },
+    "pravaha": {
+      "officers_used": 44,
+      "recovered_vhr": 5671.9,
+      "evening_vhr": 471.6,
+      "evening_officers": 6,
+      "junction_count": 18,
+      "shifts": 20
+    },
+    "uplift_pct": 5.7,
+    "extra_vhr": 307.1
+  },
+  {
+    "budget": 45,
+    "baseline": {
+      "officers_used": 45,
+      "recovered_vhr": 5399.2,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 20,
+      "shifts": 20
+    },
+    "pravaha": {
+      "officers_used": 45,
+      "recovered_vhr": 5747.3,
+      "evening_vhr": 471.6,
+      "evening_officers": 6,
+      "junction_count": 18,
+      "shifts": 20
+    },
+    "uplift_pct": 6.4,
+    "extra_vhr": 348.1
+  },
+  {
+    "budget": 46,
+    "baseline": {
+      "officers_used": 46,
+      "recovered_vhr": 5443.5,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 21,
+      "shifts": 21
+    },
+    "pravaha": {
+      "officers_used": 46,
+      "recovered_vhr": 5811.3,
+      "evening_vhr": 658.6,
+      "evening_officers": 9,
+      "junction_count": 17,
+      "shifts": 20
+    },
+    "uplift_pct": 6.8,
+    "extra_vhr": 367.8
+  },
+  {
+    "budget": 47,
+    "baseline": {
+      "officers_used": 47,
+      "recovered_vhr": 5507.7,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 21,
+      "shifts": 21
+    },
+    "pravaha": {
+      "officers_used": 47,
+      "recovered_vhr": 5858.9,
+      "evening_vhr": 658.6,
+      "evening_officers": 9,
+      "junction_count": 18,
+      "shifts": 21
+    },
+    "uplift_pct": 6.4,
+    "extra_vhr": 351.2
+  },
+  {
+    "budget": 48,
+    "baseline": {
+      "officers_used": 48,
+      "recovered_vhr": 5552.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 22,
+      "shifts": 22
+    },
+    "pravaha": {
+      "officers_used": 48,
+      "recovered_vhr": 5934.3,
+      "evening_vhr": 658.6,
+      "evening_officers": 9,
+      "junction_count": 18,
+      "shifts": 21
+    },
+    "uplift_pct": 6.9,
+    "extra_vhr": 382.3
+  },
+  {
+    "budget": 49,
+    "baseline": {
+      "officers_used": 49,
+      "recovered_vhr": 5632.9,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 22,
+      "shifts": 22
+    },
+    "pravaha": {
+      "officers_used": 49,
+      "recovered_vhr": 5981.9,
+      "evening_vhr": 658.6,
+      "evening_officers": 9,
+      "junction_count": 19,
+      "shifts": 22
+    },
+    "uplift_pct": 6.2,
+    "extra_vhr": 349.0
+  },
+  {
+    "budget": 50,
+    "baseline": {
+      "officers_used": 50,
+      "recovered_vhr": 5677.2,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 23,
+      "shifts": 23
+    },
+    "pravaha": {
+      "officers_used": 50,
+      "recovered_vhr": 6052.9,
+      "evening_vhr": 658.6,
+      "evening_officers": 9,
+      "junction_count": 19,
+      "shifts": 22
+    },
+    "uplift_pct": 6.6,
+    "extra_vhr": 375.7
+  },
+  {
+    "budget": 51,
+    "baseline": {
+      "officers_used": 51,
+      "recovered_vhr": 5768.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 23,
+      "shifts": 23
+    },
+    "pravaha": {
+      "officers_used": 51,
+      "recovered_vhr": 6100.5,
+      "evening_vhr": 658.6,
+      "evening_officers": 9,
+      "junction_count": 20,
+      "shifts": 23
+    },
+    "uplift_pct": 5.8,
+    "extra_vhr": 332.5
+  },
+  {
+    "budget": 52,
+    "baseline": {
+      "officers_used": 52,
+      "recovered_vhr": 5812.3,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 24,
+      "shifts": 24
+    },
+    "pravaha": {
+      "officers_used": 52,
+      "recovered_vhr": 6165.8,
+      "evening_vhr": 771.5,
+      "evening_officers": 11,
+      "junction_count": 19,
+      "shifts": 23
+    },
+    "uplift_pct": 6.1,
+    "extra_vhr": 353.5
+  },
+  {
+    "budget": 53,
+    "baseline": {
+      "officers_used": 53,
+      "recovered_vhr": 5854.3,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 24,
+      "shifts": 24
+    },
+    "pravaha": {
+      "officers_used": 53,
+      "recovered_vhr": 6213.4,
+      "evening_vhr": 771.5,
+      "evening_officers": 11,
+      "junction_count": 20,
+      "shifts": 24
+    },
+    "uplift_pct": 6.1,
+    "extra_vhr": 359.1
+  },
+  {
+    "budget": 54,
+    "baseline": {
+      "officers_used": 54,
+      "recovered_vhr": 5898.6,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 25,
+      "shifts": 25
+    },
+    "pravaha": {
+      "officers_used": 54,
+      "recovered_vhr": 6278.6,
+      "evening_vhr": 771.5,
+      "evening_officers": 11,
+      "junction_count": 20,
+      "shifts": 24
+    },
+    "uplift_pct": 6.4,
+    "extra_vhr": 380.0
+  },
+  {
+    "budget": 55,
+    "baseline": {
+      "officers_used": 55,
+      "recovered_vhr": 5965.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 25,
+      "shifts": 25
+    },
+    "pravaha": {
+      "officers_used": 55,
+      "recovered_vhr": 6326.2,
+      "evening_vhr": 771.5,
+      "evening_officers": 11,
+      "junction_count": 21,
+      "shifts": 25
+    },
+    "uplift_pct": 6.1,
+    "extra_vhr": 361.2
+  },
+  {
+    "budget": 56,
+    "baseline": {
+      "officers_used": 56,
+      "recovered_vhr": 6009.3,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 26,
+      "shifts": 26
+    },
+    "pravaha": {
+      "officers_used": 56,
+      "recovered_vhr": 6389.3,
+      "evening_vhr": 771.5,
+      "evening_officers": 11,
+      "junction_count": 21,
+      "shifts": 25
+    },
+    "uplift_pct": 6.3,
+    "extra_vhr": 380.0
+  },
+  {
+    "budget": 57,
+    "baseline": {
+      "officers_used": 57,
+      "recovered_vhr": 6016.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 26,
+      "shifts": 26
+    },
+    "pravaha": {
+      "officers_used": 57,
+      "recovered_vhr": 6436.9,
+      "evening_vhr": 771.5,
+      "evening_officers": 11,
+      "junction_count": 22,
+      "shifts": 26
+    },
+    "uplift_pct": 7.0,
+    "extra_vhr": 420.9
+  },
+  {
+    "budget": 58,
+    "baseline": {
+      "officers_used": 58,
+      "recovered_vhr": 6060.3,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 27,
+      "shifts": 27
+    },
+    "pravaha": {
+      "officers_used": 58,
+      "recovered_vhr": 6497.8,
+      "evening_vhr": 771.5,
+      "evening_officers": 11,
+      "junction_count": 22,
+      "shifts": 26
+    },
+    "uplift_pct": 7.2,
+    "extra_vhr": 437.5
+  },
+  {
+    "budget": 59,
+    "baseline": {
+      "officers_used": 59,
+      "recovered_vhr": 6060.1,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 27,
+      "shifts": 27
+    },
+    "pravaha": {
+      "officers_used": 59,
+      "recovered_vhr": 6545.4,
+      "evening_vhr": 771.5,
+      "evening_officers": 11,
+      "junction_count": 23,
+      "shifts": 27
+    },
+    "uplift_pct": 8.0,
+    "extra_vhr": 485.3
+  },
+  {
+    "budget": 60,
+    "baseline": {
+      "officers_used": 60,
+      "recovered_vhr": 6104.4,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 28,
+      "shifts": 28
+    },
+    "pravaha": {
+      "officers_used": 60,
+      "recovered_vhr": 6598.8,
+      "evening_vhr": 771.5,
+      "evening_officers": 11,
+      "junction_count": 23,
+      "shifts": 27
+    },
+    "uplift_pct": 8.1,
+    "extra_vhr": 494.4
+  },
+  {
+    "budget": 61,
+    "baseline": {
+      "officers_used": 61,
+      "recovered_vhr": 6152.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 29,
+      "shifts": 29
+    },
+    "pravaha": {
+      "officers_used": 61,
+      "recovered_vhr": 6652.0,
+      "evening_vhr": 925.7,
+      "evening_officers": 14,
+      "junction_count": 22,
+      "shifts": 27
+    },
+    "uplift_pct": 8.1,
+    "extra_vhr": 500.0
+  },
+  {
+    "budget": 62,
+    "baseline": {
+      "officers_used": 62,
+      "recovered_vhr": 6183.9,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 29,
+      "shifts": 29
+    },
+    "pravaha": {
+      "officers_used": 62,
+      "recovered_vhr": 6699.6,
+      "evening_vhr": 925.7,
+      "evening_officers": 14,
+      "junction_count": 23,
+      "shifts": 28
+    },
+    "uplift_pct": 8.3,
+    "extra_vhr": 515.7
+  },
+  {
+    "budget": 63,
+    "baseline": {
+      "officers_used": 63,
+      "recovered_vhr": 6231.5,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 30,
+      "shifts": 30
+    },
+    "pravaha": {
+      "officers_used": 63,
+      "recovered_vhr": 6753.0,
+      "evening_vhr": 925.7,
+      "evening_officers": 14,
+      "junction_count": 23,
+      "shifts": 28
+    },
+    "uplift_pct": 8.4,
+    "extra_vhr": 521.5
+  },
+  {
+    "budget": 64,
+    "baseline": {
+      "officers_used": 64,
+      "recovered_vhr": 6307.7,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 31,
+      "shifts": 31
+    },
+    "pravaha": {
+      "officers_used": 64,
+      "recovered_vhr": 6800.6,
+      "evening_vhr": 925.7,
+      "evening_officers": 14,
+      "junction_count": 24,
+      "shifts": 29
+    },
+    "uplift_pct": 7.8,
+    "extra_vhr": 492.9
+  },
+  {
+    "budget": 65,
+    "baseline": {
+      "officers_used": 65,
+      "recovered_vhr": 6292.1,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 31,
+      "shifts": 31
+    },
+    "pravaha": {
+      "officers_used": 65,
+      "recovered_vhr": 6852.8,
+      "evening_vhr": 1025.5,
+      "evening_officers": 16,
+      "junction_count": 23,
+      "shifts": 29
+    },
+    "uplift_pct": 8.9,
+    "extra_vhr": 560.7
+  },
+  {
+    "budget": 66,
+    "baseline": {
+      "officers_used": 66,
+      "recovered_vhr": 6368.3,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 32,
+      "shifts": 32
+    },
+    "pravaha": {
+      "officers_used": 66,
+      "recovered_vhr": 6900.4,
+      "evening_vhr": 1025.5,
+      "evening_officers": 16,
+      "junction_count": 24,
+      "shifts": 30
+    },
+    "uplift_pct": 8.4,
+    "extra_vhr": 532.1
+  },
+  {
+    "budget": 67,
+    "baseline": {
+      "officers_used": 67,
+      "recovered_vhr": 6347.0,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 32,
+      "shifts": 32
+    },
+    "pravaha": {
+      "officers_used": 67,
+      "recovered_vhr": 6946.1,
+      "evening_vhr": 1025.5,
+      "evening_officers": 16,
+      "junction_count": 25,
+      "shifts": 31
+    },
+    "uplift_pct": 9.4,
+    "extra_vhr": 599.1
+  },
+  {
+    "budget": 68,
+    "baseline": {
+      "officers_used": 68,
+      "recovered_vhr": 6423.2,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 33,
+      "shifts": 33
+    },
+    "pravaha": {
+      "officers_used": 68,
+      "recovered_vhr": 6990.4,
+      "evening_vhr": 1025.5,
+      "evening_officers": 16,
+      "junction_count": 26,
+      "shifts": 32
+    },
+    "uplift_pct": 8.8,
+    "extra_vhr": 567.2
+  },
+  {
+    "budget": 69,
+    "baseline": {
+      "officers_used": 69,
+      "recovered_vhr": 6410.3,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 33,
+      "shifts": 33
+    },
+    "pravaha": {
+      "officers_used": 69,
+      "recovered_vhr": 7033.4,
+      "evening_vhr": 1025.5,
+      "evening_officers": 16,
+      "junction_count": 27,
+      "shifts": 33
+    },
+    "uplift_pct": 9.7,
+    "extra_vhr": 623.1
+  },
+  {
+    "budget": 70,
+    "baseline": {
+      "officers_used": 70,
+      "recovered_vhr": 6486.5,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 34,
+      "shifts": 34
+    },
+    "pravaha": {
+      "officers_used": 70,
+      "recovered_vhr": 7076.7,
+      "evening_vhr": 1025.5,
+      "evening_officers": 16,
+      "junction_count": 27,
+      "shifts": 33
+    },
+    "uplift_pct": 9.1,
+    "extra_vhr": 590.2
+  },
+  {
+    "budget": 71,
+    "baseline": {
+      "officers_used": 71,
+      "recovered_vhr": 6460.3,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 34,
+      "shifts": 34
+    },
+    "pravaha": {
+      "officers_used": 71,
+      "recovered_vhr": 7119.7,
+      "evening_vhr": 1025.5,
+      "evening_officers": 16,
+      "junction_count": 28,
+      "shifts": 34
+    },
+    "uplift_pct": 10.2,
+    "extra_vhr": 659.4
+  },
+  {
+    "budget": 72,
+    "baseline": {
+      "officers_used": 72,
+      "recovered_vhr": 6536.5,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 35,
+      "shifts": 35
+    },
+    "pravaha": {
+      "officers_used": 72,
+      "recovered_vhr": 7162.4,
+      "evening_vhr": 1025.5,
+      "evening_officers": 16,
+      "junction_count": 29,
+      "shifts": 35
+    },
+    "uplift_pct": 9.6,
+    "extra_vhr": 625.9
+  },
+  {
+    "budget": 73,
+    "baseline": {
+      "officers_used": 73,
+      "recovered_vhr": 6556.5,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 36,
+      "shifts": 36
+    },
+    "pravaha": {
+      "officers_used": 73,
+      "recovered_vhr": 7203.0,
+      "evening_vhr": 1025.5,
+      "evening_officers": 16,
+      "junction_count": 30,
+      "shifts": 36
+    },
+    "uplift_pct": 9.9,
+    "extra_vhr": 646.5
+  },
+  {
+    "budget": 74,
+    "baseline": {
+      "officers_used": 74,
+      "recovered_vhr": 6588.6,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 36,
+      "shifts": 36
+    },
+    "pravaha": {
+      "officers_used": 74,
+      "recovered_vhr": 7238.9,
+      "evening_vhr": 1025.5,
+      "evening_officers": 16,
+      "junction_count": 31,
+      "shifts": 37
+    },
+    "uplift_pct": 9.9,
+    "extra_vhr": 650.3
+  },
+  {
+    "budget": 75,
+    "baseline": {
+      "officers_used": 75,
+      "recovered_vhr": 6608.6,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 37,
+      "shifts": 37
+    },
+    "pravaha": {
+      "officers_used": 75,
+      "recovered_vhr": 7283.8,
+      "evening_vhr": 1106.3,
+      "evening_officers": 18,
+      "junction_count": 30,
+      "shifts": 37
+    },
+    "uplift_pct": 10.2,
+    "extra_vhr": 675.2
+  },
+  {
+    "budget": 76,
+    "baseline": {
+      "officers_used": 76,
+      "recovered_vhr": 6643.8,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 37,
+      "shifts": 37
+    },
+    "pravaha": {
+      "officers_used": 76,
+      "recovered_vhr": 7319.7,
+      "evening_vhr": 1106.3,
+      "evening_officers": 18,
+      "junction_count": 31,
+      "shifts": 38
+    },
+    "uplift_pct": 10.2,
+    "extra_vhr": 675.9
+  },
+  {
+    "budget": 77,
+    "baseline": {
+      "officers_used": 77,
+      "recovered_vhr": 6663.8,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 38,
+      "shifts": 38
+    },
+    "pravaha": {
+      "officers_used": 77,
+      "recovered_vhr": 7363.3,
+      "evening_vhr": 1106.3,
+      "evening_officers": 18,
+      "junction_count": 31,
+      "shifts": 38
+    },
+    "uplift_pct": 10.5,
+    "extra_vhr": 699.5
+  },
+  {
+    "budget": 78,
+    "baseline": {
+      "officers_used": 78,
+      "recovered_vhr": 6706.8,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 39,
+      "shifts": 39
+    },
+    "pravaha": {
+      "officers_used": 78,
+      "recovered_vhr": 7399.2,
+      "evening_vhr": 1106.3,
+      "evening_officers": 18,
+      "junction_count": 32,
+      "shifts": 39
+    },
+    "uplift_pct": 10.3,
+    "extra_vhr": 692.4
+  },
+  {
+    "budget": 79,
+    "baseline": {
+      "officers_used": 79,
+      "recovered_vhr": 6730.4,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 40,
+      "shifts": 40
+    },
+    "pravaha": {
+      "officers_used": 79,
+      "recovered_vhr": 7442.0,
+      "evening_vhr": 1106.3,
+      "evening_officers": 18,
+      "junction_count": 32,
+      "shifts": 39
+    },
+    "uplift_pct": 10.6,
+    "extra_vhr": 711.6
+  },
+  {
+    "budget": 80,
+    "baseline": {
+      "officers_used": 80,
+      "recovered_vhr": 6750.7,
+      "evening_vhr": 0.0,
+      "evening_officers": 0,
+      "junction_count": 40,
+      "shifts": 40
+    },
+    "pravaha": {
+      "officers_used": 80,
+      "recovered_vhr": 7477.9,
+      "evening_vhr": 1106.3,
+      "evening_officers": 18,
+      "junction_count": 33,
+      "shifts": 40
+    },
+    "uplift_pct": 10.8,
+    "extra_vhr": 727.2
+  }
+]

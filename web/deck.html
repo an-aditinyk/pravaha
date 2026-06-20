@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pravāha · Pitch Deck</title>
+<style>
+  :root{
+    --ink:#0a1020;--ink2:#0f1830;--ink3:#16213f;--line:#23304f;
+    --txt:#e8eef7;--mut:#9fb0cf;--teal:#2dd4bf;--amber:#f5b105;--coral:#fb6a5e;
+    --disp:"Space Grotesk","Segoe UI",system-ui,sans-serif;--mono:ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:radial-gradient(1200px 700px at 70% -10%,#13203f,#0a1020 60%);
+    color:var(--txt);font-family:var(--disp);overflow:hidden}
+  .stage{height:100vh;display:flex;align-items:center;justify-content:center;padding:5vh 6vw}
+  .slide{display:none;width:100%;max-width:1100px;animation:fade .35s ease}
+  .slide.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.slide{animation:none}}
+  h1{font-size:clamp(34px,7vw,76px);margin:0;letter-spacing:-.03em;line-height:1}
+  h2{font-size:clamp(24px,4vw,42px);margin:0 0 18px;letter-spacing:-.02em}
+  p{font-family:system-ui,sans-serif;color:var(--mut);font-size:clamp(15px,2vw,21px);line-height:1.5;max-width:60ch}
+  .tag{color:var(--amber);font-size:clamp(16px,2.4vw,24px);font-weight:600;margin:14px 0}
+  .kicker{color:var(--teal);font-family:var(--mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+  .big{font-size:clamp(48px,12vw,140px);font-weight:700;line-height:.95;letter-spacing:-.04em}
+  .coral{color:var(--coral)}.tealc{color:var(--teal)}.amberc{color:var(--amber)}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px;align-items:center}
+  .card{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card .v{font-size:clamp(28px,4vw,44px);font-weight:700}
+  .card .l{color:var(--mut);font-size:13px;margin-top:8px;font-family:system-ui,sans-serif}
+  .est{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--amber);
+    border:1px solid var(--amber);border-radius:5px;padding:2px 6px;background:rgba(245,177,5,.1)}
+  .fact{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--teal);
+    border:1px solid var(--teal);border-radius:5px;padding:2px 6px;background:rgba(45,212,191,.1)}
+  ul{font-family:system-ui,sans-serif;color:var(--txt);font-size:clamp(15px,2vw,22px);line-height:1.7;padding-left:22px}
+  ul .m{color:var(--mut)}
+  .formula{font-family:var(--mono);background:var(--ink);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;font-size:clamp(13px,1.8vw,20px);color:var(--txt);margin-top:18px;overflow-x:auto}
+  .formula b{color:var(--amber)}
+  .nav{position:fixed;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;
+    font-family:var(--mono);font-size:13px;color:var(--mut)}
+  .nav button{background:var(--ink2);color:var(--txt);border:1px solid var(--line);border-radius:9px;
+    width:38px;height:34px;cursor:pointer;font-size:16px}
+  .nav button:focus-visible{outline:2.5px solid var(--amber)}
+  .dots{display:flex;gap:7px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer}
+  .dot.on{background:var(--amber)}
+  .src{position:fixed;top:16px;right:20px;font-family:var(--mono);font-size:11px;color:#5d7099}
+  .barwrap{margin-top:18px}
+  .bar{display:grid;grid-template-columns:160px 1fr 110px;gap:12px;align-items:center;margin:10px 0;font-family:system-ui,sans-serif;font-size:15px}
+  .bar .tr{height:30px;background:var(--ink);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .bar .fl{height:100%;border-radius:7px 0 0 7px}
+  .bar.b .fl{background:linear-gradient(90deg,#4a5b80,#7d90b8)}
+  .bar.p .fl{background:linear-gradient(90deg,var(--teal),var(--amber))}
+  .bar .vv{font-family:var(--mono);text-align:right}
+</style>
+</head>
+<body>
+<div class="src" id="src">—</div>
+<div class="stage">
+
+  <!-- 1 TITLE -->
+  <section class="slide on">
+    <div class="kicker">pra·vāha · Sanskrit for "flow"</div>
+    <h1>Pravāha</h1>
+    <div class="tag">Stop counting tickets. Start recovering time.</div>
+    <p>A traffic-pressure decision engine that finds the chokepoints the city can't see, ranks them by the commuter-time they cost, and tells command exactly where — and <em>when</em> — to send the next officer.</p>
+    <p style="margin-top:18px;font-size:15px" id="s1src">Built on 298,445 real Bengaluru Traffic Police violations + 8,173 ASTraM incidents · 10 Nov 2023 → 08 Apr 2024.</p>
+  </section>
+
+  <!-- 2 PROBLEM -->
+  <section class="slide">
+    <div class="kicker">the problem</div>
+    <h2>Police measure enforcement in the wrong currency.</h2>
+    <p>They count <b>violations</b> and deploy by gut. But the goal is <b>flow</b> — the time commuters lose. 500 helmet tickets can cause zero congestion; one truck parked at a chokepoint costs thousands of vehicle-hours. <b>Nobody is measuring violations in vehicle-hours of delay.</b> Pravāha is the decision layer that does.</p>
+    <div class="grid4" id="s2cards"></div>
+  </section>
+
+  <!-- 3 BLIND SPOT -->
+  <section class="slide">
+    <div class="kicker">finding 1 · our headline <span class="fact">DATA</span></div>
+    <h2>The city goes blind after 3pm.</h2>
+    <div class="grid2">
+      <div><div class="big coral" id="s3pct">0.85%</div><p>of all violations are logged in the 3–9pm window — when congestion peaks.</p></div>
+      <div><p>"Maybe evenings are just quiet" is killed by the data: the two junctions that <em>are</em> watched log evenings at <b class="tealc">14.7%</b> (UCO Bank) and <b class="tealc">8.4%</b> (Madiwala) — same system, same hours.</p><p style="margin-top:12px;color:var(--txt)"><b>The gap is enforcement, not reality.</b></p></div>
+    </div>
+  </section>
+
+  <!-- 4 PHANTOM + RANKING -->
+  <section class="slide">
+    <div class="kicker">findings 2 & 3 <span class="fact">DATA</span></div>
+    <h2>Hidden load, and a ranking that already works.</h2>
+    <div class="grid2">
+      <div>
+        <div class="big amberc">12</div>
+        <p><b>Phantom hotspots</b> — ~270m zones carrying 1,800–3,100 violations each over five months, with no official junction code. Heavy pressure, completely off the radar.</p>
+      </div>
+      <div>
+        <p style="color:var(--txt)"><b>Worst chokepoints by pressure:</b></p>
+        <ul>
+          <li>Safina Plaza <span class="m">· pressure 98</span></li>
+          <li>KR Market <span class="m">· 94</span></li>
+          <li>Sagar Theatre <span class="m">· 95</span></li>
+          <li>Elite Junction <span class="m">· 93</span></li>
+        </ul>
+        <p style="font-size:14px">137 junctions ranked, 100% geocoded.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 PRESSURE INDEX -->
+  <section class="slide">
+    <div class="kicker">the signature</div>
+    <h2>The Traffic Pressure Index</h2>
+    <p>One number per junction, 0–100 — like an air-quality index, but for congestion. Transparent and <b>re-weightable live</b>, so command sets the priorities.</p>
+    <div class="formula">Pressure = 100 × ( <b>0.50</b>·norm(log cost) + <b>0.30</b>·blindness + <b>0.20</b>·norm(log volume) )</div>
+    <p style="margin-top:16px"><b>cost</b> = Σ(severity × vehicle footprint) · <b>blindness</b> = 1 − evening-share ÷ city-max · <b>volume</b> = log violations. <span class="est">EST</span></p>
+  </section>
+
+  <!-- 6 MONEY SHOT -->
+  <section class="slide">
+    <div class="kicker">the deployment money shot <span class="est">EST</span></div>
+    <h2>Same officers. Smarter — and on the right shift.</h2>
+    <div class="barwrap">
+      <div class="bar b"><span>Current practice<br><span class="m" style="font-size:12px">by ticket count</span></span><span class="tr"><span class="fl" id="s6base" style="width:80%"></span></span><span class="vv" id="s6baseV">3,498</span></div>
+      <div class="bar p"><span>Pravāha<br><span class="m" style="font-size:12px">by pressure / officer</span></span><span class="tr"><span class="fl" id="s6prav" style="width:84%"></span></span><span class="vv" id="s6pravV">3,681</span></div>
+    </div>
+    <div class="grid2" style="margin-top:8px">
+      <div><div class="big tealc" id="s6up">+5%</div><p>more vehicle-hours recovered, same officers.</p></div>
+      <div><div class="big coral" id="s6eve">2,719</div><p>v-hr/week of evening-peak congestion current practice staffs with <b>zero</b> officers — the blind window, recoverable.</p></div>
+    </div>
+  </section>
+
+  <!-- 7 FORECAST -->
+  <section class="slide">
+    <div class="kicker">engine 3 · breakdowns, not festivals <span class="est">MODEL</span></div>
+    <h2>The mirror image of parking.</h2>
+    <p>We don't forecast festivals (the data has &lt;200 true events). We forecast <b>vehicle breakdowns</b> — <b id="s7n">4,886</b> of them. They're an <b>overnight freight problem</b>: <b class="amberc">43.7%</b> before 6am vs <b>3.4%</b> in the evening — the opposite shift to parking.</p>
+    <div class="grid4" style="margin-top:22px">
+      <div class="card"><div class="v amberc">Mysore Rd</div><div class="l">top breakdown corridor</div></div>
+      <div class="card"><div class="v amberc">Bellary Rd</div><div class="l">#2 corridor</div></div>
+      <div class="card"><div class="v amberc">Tumkur Rd</div><div class="l">#3 corridor</div></div>
+      <div class="card"><div class="v tealc" id="s7clr">41 min</div><div class="l">median clearance — pre-stage cranes to cut it</div></div>
+    </div>
+  </section>
+
+  <!-- 8 RIGOUR + CLOSE -->
+  <section class="slide">
+    <div class="kicker">does it hold up? <span class="fact">HELD-OUT TEST</span></div>
+    <h2>Validated, and it speaks rupees.</h2>
+    <div class="grid4">
+      <div class="card"><div class="v tealc" id="s8pk">0.80</div><div class="l">precision@10 — top chokepoints persist into unseen weeks</div></div>
+      <div class="card"><div class="v tealc" id="s8mae">62%</div><div class="l">lower forecast error than a naive baseline</div></div>
+      <div class="card"><div class="v amberc" id="s8ch">1,968</div><div class="l">commuter-hours saved per day <span class="est">EST</span></div></div>
+      <div class="card"><div class="v amberc" id="s8cr">₹9.3 cr</div><div class="l">commuter time value per year <span class="est">EST</span></div></div>
+    </div>
+    <div class="tag" style="margin-top:30px;font-size:clamp(20px,3vw,34px)">Stop counting tickets. Start recovering time.</div>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <div class="dots" id="dots"></div>
+  <button id="next" aria-label="Next slide">›</button>
+  <span id="pageno" style="margin-left:10px"></span>
+</div>
+
+<script src="app_data.js"></script>
+<script>
+"use strict";
+// Pull live numbers from the pipeline bundle if present; fall back gracefully.
+const D = window.PRAVAHA;
+function set(id,v){const e=document.getElementById(id);if(e!=null)e.textContent=v;}
+const inr=n=>n.toLocaleString('en-IN');
+if(D){
+  const k=D.kpis;
+  document.getElementById('src').textContent=`${D.meta.window_start} → ${D.meta.window_end} · offline`;
+  document.getElementById('s1src').textContent=`Built on ${inr(k.total_violations)} real Bengaluru Traffic Police violations + ${inr(D.forecast.total_breakdowns)} ASTraM incidents · ${D.meta.window_start} → ${D.meta.window_end}.`;
+  document.getElementById('s2cards').innerHTML=[
+    {v:inr(k.total_violations),l:'violations analysed'},
+    {v:k.evening_share_pct+'%',l:'caught 3–9pm',c:'coral'},
+    {v:k.phantom_count,l:'phantom hotspots',c:'amberc'},
+    {v:'~'+inr(k.uncaught_evening_est),l:'evening tickets uncaught (est.)',c:'amberc'},
+  ].map(c=>`<div class="card"><div class="v ${c.c||''}">${c.v}</div><div class="l">${c.l}</div></div>`).join('');
+  set('s3pct',k.evening_share_pct+'%');
+  // money shot @ 20 officers from the sweep
+  const d=D.deploy_sweep&&D.deploy_sweep[20];
+  if(d){set('s6baseV',inr(Math.round(d.baseline.recovered_vhr)));
+    set('s6pravV',inr(Math.round(d.pravaha.recovered_vhr)));
+    set('s6up',(d.uplift_pct>=0?'+':'')+d.uplift_pct+'%');
+    const mx=Math.max(d.baseline.recovered_vhr,d.pravaha.recovered_vhr);
+    document.getElementById('s6base').style.width=(d.baseline.recovered_vhr/mx*100)+'%';
+    document.getElementById('s6prav').style.width=(d.pravaha.recovered_vhr/mx*100)+'%';}
+  set('s6eve',inr(Math.round(k.evening_peak_potential_vhr_week)));
+  set('s7n',inr(D.forecast.total_breakdowns));
+  set('s7clr',D.forecast.overall_median_clearance_min+' min');
+  const bt=D.backtest;
+  if(bt){const p10=bt.hotspot.precision_at_k.find(x=>x.k===10);
+    if(p10)set('s8pk',p10.precision.toFixed(2));
+    if(bt.forecast)set('s8mae',bt.forecast.improvement_pct+'%');}
+  set('s8ch',inr(k.commuter_hours_per_day));
+  set('s8cr','₹'+k.rupees_crore_year+' cr');
+}
+
+// --- slide navigation ---
+const slides=[...document.querySelectorAll('.slide')];
+const dots=document.getElementById('dots');
+let i=0;
+slides.forEach((_,n)=>{const d=document.createElement('div');d.className='dot'+(n===0?' on':'');
+  d.onclick=()=>go(n);dots.appendChild(d);});
+function go(n){i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,n2)=>s.classList.toggle('on',n2===i));
+  [...dots.children].forEach((d,n2)=>d.classList.toggle('on',n2===i));
+  document.getElementById('pageno').textContent=`${i+1} / ${slides.length}`;}
+document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('prev').onclick=()=>go(i-1);
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1);}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1);}
+  if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1);});
+go(0);
+</script>
+</body>
+</html>

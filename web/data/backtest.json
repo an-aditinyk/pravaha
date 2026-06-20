@@ -1,0 +1,42 @@
+{
+  "hotspot": {
+    "precision_at_k": [
+      {
+        "k": 5,
+        "precision": 0.8,
+        "hits": 4
+      },
+      {
+        "k": 10,
+        "precision": 0.8,
+        "hits": 8
+      },
+      {
+        "k": 20,
+        "precision": 0.9,
+        "hits": 18
+      },
+      {
+        "k": 30,
+        "precision": 0.8,
+        "hits": 24
+      }
+    ],
+    "spearman": 0.844,
+    "split_date": "2024-01-24",
+    "junctions_evaluated": 131
+  },
+  "forecast": {
+    "mae_model": 0.0887,
+    "mae_naive": 0.2357,
+    "improvement_pct": 62.4,
+    "train_days": 120,
+    "test_days": 31,
+    "split_date": "2024-03-09",
+    "cells": 89
+  },
+  "repeat": {
+    "repeat_plate_violation_share_pct": 9.1,
+    "repeat_plates": 3489
+  }
+}

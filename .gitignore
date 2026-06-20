@@ -1,0 +1,12 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Raw data — anonymised exports, large (violations.csv is 105MB > GitHub limit).
+# Place the two CSVs here locally to re-run the pipeline; the demo ships with the
+# generated aggregates (web/app_data.js, web/data/*.json) so it runs without them.
+data/raw/*.csv
+
+# OS
+.DS_Store

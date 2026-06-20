@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pravāha · Traffic Pressure Command Centre</title>
+<style>
+  :root{
+    --ink:#0a1020; --ink2:#0f1830; --ink3:#16213f; --line:#23304f;
+    --txt:#e8eef7; --mut:#8da0c0; --mut2:#5d7099;
+    --teal:#2dd4bf; --amber:#f5b105; --coral:#fb6a5e; --coralhi:#ff7a6e;
+    --estbg:rgba(245,177,5,.12); --estbd:#f5b105;
+    --r:14px;
+    --disp:"Space Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;
+    --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:radial-gradient(1200px 700px at 70% -10%,#13203f 0%,var(--ink) 55%);
+    color:var(--txt);font-family:var(--body);font-size:15px;line-height:1.45;
+    -webkit-font-smoothing:antialiased;min-height:100vh}
+  h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;margin:0}
+  .mono{font-family:var(--mono)}
+  a{color:var(--teal)}
+  :focus-visible{outline:2.5px solid var(--amber);outline-offset:2px;border-radius:6px}
+
+  header{padding:18px 22px 0;max-width:1500px;margin:0 auto}
+  .brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .brand h1{font-size:30px}
+  .brand .sub{color:var(--amber);font-weight:600;font-family:var(--disp);font-size:15px}
+  .brand .src{color:var(--mut2);font-size:12px;margin-left:auto;text-align:right;font-family:var(--mono)}
+
+  /* KPI hero strip */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 6px;
+    max-width:1500px;margin-left:auto;margin-right:auto;padding:0 22px}
+  .kpi{background:linear-gradient(180deg,var(--ink2),var(--ink));border:1px solid var(--line);
+    border-radius:var(--r);padding:14px 16px;position:relative;overflow:hidden}
+  .kpi .v{font-family:var(--disp);font-size:30px;font-weight:700;line-height:1}
+  .kpi .l{color:var(--mut);font-size:12.5px;margin-top:6px}
+  .kpi.alarm .v{color:var(--coralhi)} .kpi.good .v{color:var(--teal)} .kpi.warn .v{color:var(--amber)}
+
+  /* estimate / fact pills */
+  .est,.fact{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;
+    padding:1.5px 5px;border-radius:5px;vertical-align:middle;white-space:nowrap}
+  .est{color:var(--amber);background:var(--estbg);border:1px solid var(--estbd)}
+  .fact{color:var(--teal);background:rgba(45,212,191,.1);border:1px solid var(--teal)}
+
+  nav.tabs{display:flex;gap:6px;max-width:1500px;margin:14px auto 0;padding:0 22px}
+  .tab{background:transparent;border:1px solid var(--line);color:var(--mut);
+    padding:9px 16px;border-radius:10px 10px 0 0;cursor:pointer;font-family:var(--disp);
+    font-weight:600;font-size:14px}
+  .tab[aria-selected="true"]{background:var(--ink2);color:var(--txt);border-bottom-color:var(--ink2)}
+
+  main{max-width:1500px;margin:0 auto;padding:0 22px 60px}
+  .panel{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+  .panel h2{font-size:16px;margin-bottom:3px}
+  .panel .cap{color:var(--mut);font-size:12.5px;margin-bottom:12px}
+
+  .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-top:14px}
+  .col{display:flex;flex-direction:column;gap:14px}
+
+  /* map */
+  #mapWrap{position:relative}
+  #map{width:100%;height:560px;display:block;border-radius:10px;background:
+    radial-gradient(900px 600px at 50% 40%,#0e1730,#0a1020);cursor:crosshair;touch-action:none}
+  .maptools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:13px}
+  .toggle{display:inline-flex;align-items:center;gap:7px;cursor:pointer;color:var(--mut);user-select:none}
+  .legend{display:flex;align-items:center;gap:8px;margin-left:auto;color:var(--mut);font-size:12px}
+  .scale{width:130px;height:11px;border-radius:6px;
+    background:linear-gradient(90deg,var(--teal),var(--amber),var(--coral))}
+  #tip{position:absolute;pointer-events:none;background:#070c18ee;border:1px solid var(--line);
+    border-radius:10px;padding:9px 11px;font-size:12.5px;max-width:240px;opacity:0;transition:opacity .08s;
+    box-shadow:0 8px 30px #0008;z-index:5}
+  #tip b{font-family:var(--disp)} #tip .row{color:var(--mut);margin-top:2px}
+  #tip .row span{color:var(--txt);float:right;font-family:var(--mono)}
+
+  /* clock */
+  #clock{width:100%;max-width:330px;margin:0 auto;display:block}
+  .clockcap{font-size:12.5px;color:var(--mut);margin-top:8px}
+  .clockcap b{color:var(--coralhi)}
+  .covered{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .covered .c{background:var(--ink3);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:12px;flex:1;min-width:120px}
+  .covered .c .pc{font-family:var(--disp);font-size:19px;color:var(--teal);font-weight:700}
+
+  /* priority queue */
+  #queue{max-height:430px;overflow:auto;margin:-4px -6px 0;padding:0 6px}
+  .q{display:grid;grid-template-columns:26px 12px 1fr auto;gap:9px;align-items:center;
+    padding:8px 8px;border-radius:9px;cursor:pointer;border:1px solid transparent}
+  .q:hover{background:var(--ink3)} .q.sel{background:#1a2950;border-color:var(--amber)}
+  .q .rank{font-family:var(--mono);color:var(--mut2);font-size:12px;text-align:right}
+  .q .dot{width:11px;height:11px;border-radius:50%}
+  .q .nm{font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .q .nm small{display:block;color:var(--mut);font-weight:400;font-size:11px}
+  .q .pr{font-family:var(--disp);font-weight:700;font-size:17px;text-align:right}
+
+  /* weights */
+  .weights{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .wq label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
+  .wq output{font-family:var(--mono);color:var(--amber);float:right}
+  input[type=range]{width:100%;accent-color:var(--amber);height:22px}
+  .wnote{font-size:11.5px;color:var(--mut2);margin-top:8px}
+  button.ghost{background:var(--ink3);color:var(--mut);border:1px solid var(--line);
+    border-radius:8px;padding:5px 10px;cursor:pointer;font-size:12px;font-family:var(--mono)}
+
+  /* deploy console */
+  .deploy{display:grid;grid-template-columns:1fr 1.4fr;gap:18px;align-items:center}
+  .slideblk label{font-size:13px;color:var(--mut)}
+  .bigN{font-family:var(--disp);font-size:46px;font-weight:700;color:var(--amber);line-height:1}
+  .vs{display:grid;gap:12px}
+  .bar{position:relative}
+  .bar .t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+  .bar .t b{font-family:var(--disp)}
+  .bar .track{height:26px;background:var(--ink);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:7px 0 0 7px;transition:width .35s cubic-bezier(.2,.8,.2,1);
+    display:flex;align-items:center;justify-content:flex-end;padding-right:9px;font-family:var(--mono);font-size:12px;color:#06101f;font-weight:700}
+  .bar.base .fill{background:linear-gradient(90deg,#4a5b80,#7d90b8)}
+  .bar.prav .fill{background:linear-gradient(90deg,var(--teal),var(--amber))}
+  .uplift{text-align:center;background:var(--ink);border:1px dashed var(--amber);border-radius:12px;padding:12px}
+  .uplift .v{font-family:var(--disp);font-size:40px;font-weight:700;color:var(--teal)}
+  .uplift .l{color:var(--mut);font-size:12.5px}
+
+  /* forecast */
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--mut);font-weight:600;font-size:12px;position:sticky;top:0;background:var(--ink2)}
+  td.num,th.num{text-align:right;font-family:var(--mono)}
+  .heat td{text-align:center;font-family:var(--mono);font-size:12px;border:1px solid var(--ink)}
+  .heat th{font-size:11px}
+  .corr{font-weight:600}
+
+  /* impact translation */
+  .impact{background:linear-gradient(180deg,#13213f,var(--ink2))}
+  .impactRow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:4px 0 10px}
+  .impactRow .it{background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .impactRow .it .v{font-family:var(--disp);font-weight:700;font-size:30px;color:var(--amber);line-height:1}
+  .impactRow .it.teal .v{color:var(--teal)}
+  .impactRow .it .l{color:var(--mut);font-size:12.5px;margin-top:6px}
+  @media (max-width:980px){.impactRow{grid-template-columns:1fr}}
+  /* rigour */
+  .rgGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  .rgCard{background:var(--ink3);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .rgCard h3{font-size:15px;margin-bottom:6px}
+  .rgSub{color:var(--mut);font-size:13px;margin:0 0 12px}
+  .rgBar{display:grid;grid-template-columns:54px 1fr 60px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+  .rgBar .lab{font-family:var(--mono);color:var(--mut)}
+  .rgBar .tr{height:18px;background:var(--ink);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .rgBar .fl{height:100%;background:linear-gradient(90deg,var(--teal),var(--amber));border-radius:5px}
+  .rgBar .vl{font-family:var(--mono);text-align:right;color:var(--txt)}
+  .rgBig{margin-top:14px;font-family:var(--disp);font-weight:700;font-size:34px;color:var(--teal)}
+  .rgBig small{display:block;font-family:var(--body);font-weight:400;font-size:12px;color:var(--mut)}
+  .rgMaeRow{display:grid;grid-template-columns:130px 1fr 64px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+  .rgMaeRow .tr{height:20px;background:var(--ink);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  @media (max-width:980px){.rgGrid{grid-template-columns:1fr}}
+  footer{color:var(--mut2);font-size:12px;text-align:center;padding:24px;max-width:1500px;margin:0 auto}
+  .hidden{display:none}
+
+  @media (max-width:980px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:1fr}
+    .deploy{grid-template-columns:1fr}
+    #map{height:420px}
+    .brand .src{margin-left:0;text-align:left;width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Pravāha</h1>
+    <span class="sub">Stop counting tickets. Start recovering time.</span>
+    <span class="src" id="src">—</span>
+  </div>
+</header>
+
+<section class="kpis" id="kpiStrip"></section>
+
+<nav class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" id="tab-cc" aria-controls="view-cc">Command Centre</button>
+  <button class="tab" role="tab" aria-selected="false" id="tab-fc" aria-controls="view-fc">Breakdown Forecast</button>
+  <button class="tab" role="tab" aria-selected="false" id="tab-rg" aria-controls="view-rg">Rigour &amp; Validation</button>
+</nav>
+
+<main>
+  <!-- ============ COMMAND CENTRE ============ -->
+  <section id="view-cc" role="tabpanel" aria-labelledby="tab-cc">
+    <div class="grid">
+      <!-- LEFT: map -->
+      <div class="panel" id="mapWrap">
+        <h2>City Pressure Map</h2>
+        <div class="cap">Each node is a real junction, coloured by its Traffic Pressure Index. Hover for detail · click to pin in the queue.</div>
+        <canvas id="map" tabindex="0" aria-label="City map of junctions coloured by traffic pressure"></canvas>
+        <div id="tip" role="status"></div>
+        <div class="maptools">
+          <label class="toggle"><input type="checkbox" id="tgPhantom" checked> Phantom hotspots <span class="est">EST RADAR</span></label>
+          <label class="toggle"><input type="checkbox" id="tgScatter" checked> Road-shape scatter</label>
+          <div class="legend">low<span class="scale"></span>high pressure</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: clock + queue -->
+      <div class="col">
+        <div class="panel">
+          <h2>The Blind Clock <span class="fact">DATA</span></h2>
+          <div class="cap">Violations logged by hour of day (IST). The 3–9pm window is the city's enforcement blind spot.</div>
+          <svg id="clock" viewBox="0 0 320 320" role="img" aria-label="Radial chart of violations by hour"></svg>
+          <div class="clockcap" id="clockCap"></div>
+          <div class="covered" id="coveredBox"></div>
+        </div>
+        <div class="panel">
+          <h2>Priority Queue</h2>
+          <div class="cap">Junctions ranked by live pressure. <span class="est">EST</span> recovery is modelled.</div>
+          <div id="queue"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- weights -->
+    <div class="panel" style="margin-top:14px">
+      <h2>Pressure Index Weights <span class="fact">CONFIG</span></h2>
+      <div class="cap">Re-weight the index live — the map, queue and deployment plan recompute instantly. This is the model, exposed.</div>
+      <div class="weights">
+        <div class="wq"><label>Chronic cost (severity × footprint) <output id="wcostO"></output></label><input type="range" id="wcost" min="0" max="100" value="50"></div>
+        <div class="wq"><label>Evening blindness <output id="wblindO"></output></label><input type="range" id="wblind" min="0" max="100" value="30"></div>
+        <div class="wq"><label>Volume (raw count) <output id="wvolO"></output></label><input type="range" id="wvol" min="0" max="100" value="20"></div>
+      </div>
+      <div class="wnote">Pressure = 100 × ( w<sub>cost</sub>·norm(log cost) + w<sub>blind</sub>·blindness + w<sub>vol</sub>·norm(log n) ) &nbsp;·&nbsp; weights normalise to 1. &nbsp; <button class="ghost" id="wreset">reset to spec defaults</button></div>
+    </div>
+
+    <!-- deploy -->
+    <div class="panel" style="margin-top:14px">
+      <h2>Deployment Console — where <em>and when</em></h2>
+      <div class="cap">Same officers, two strategies. Current practice follows recorded tickets (99% daytime). Pravāha allocates by recoverable vehicle-hours per officer across day <em>and</em> the evening peak. <span class="est">v-hr = EST</span></div>
+      <div class="deploy">
+        <div class="slideblk">
+          <label for="officers">Officers available</label>
+          <div class="bigN"><span id="offN">20</span></div>
+          <input type="range" id="officers" min="2" max="80" value="20" step="1" aria-label="Officers available">
+          <label class="toggle" style="margin-top:12px"><input type="checkbox" id="tgEvening"> Prioritise the 16–22h evening peak <span class="est">policy lever</span></label>
+          <div class="wnote" id="deployMeta"></div>
+        </div>
+        <div>
+          <div class="vs">
+            <div class="bar base">
+              <div class="t"><span>Current practice <span class="fact">by ticket count</span></span><b id="baseV">—</b></div>
+              <div class="track"><div class="fill" id="baseFill" style="width:0%"></div></div>
+            </div>
+            <div class="bar prav">
+              <div class="t"><span>Pravāha <span class="est">by pressure / officer</span></span><b id="pravV">—</b></div>
+              <div class="track"><div class="fill" id="pravFill" style="width:0%"></div></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+            <div class="uplift">
+              <div class="v" id="upliftV">+0%</div>
+              <div class="l">more v-hr recovered, same officers <span class="est">EST</span></div>
+            </div>
+            <div class="uplift" style="border-color:var(--coral)">
+              <div class="v" id="eveV" style="color:var(--coralhi)">0</div>
+              <div class="l">evening-peak v-hr Pravāha recovers that ticket-counting gets <b>zero</b> of <span class="est">EST</span></div>
+            </div>
+          </div>
+          <div class="wnote" id="eveNote" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- impact translation -->
+    <div class="panel impact" style="margin-top:14px">
+      <h2>The same number, in plain language <span class="est">ESTIMATE</span></h2>
+      <div class="cap">Vehicle-hours are the engine's currency; here's what the total recoverable load means to people and the city budget.</div>
+      <div class="impactRow" id="impactRow"></div>
+      <div class="wnote" id="impactNote"></div>
+    </div>
+  </section>
+
+  <!-- ============ FORECAST ============ -->
+  <section id="view-fc" role="tabpanel" aria-labelledby="tab-fc" class="hidden">
+    <div class="panel">
+      <h2>Incident Response Intelligence — Vehicle Breakdown Forecast <span class="est">MODEL</span></h2>
+      <div class="cap" id="fcCap"></div>
+      <div style="overflow:auto;max-height:340px"><table id="fcTable"></table></div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h2>Corridor × Day-part Risk <span class="est">EST breakdowns / day</span></h2>
+      <div class="cap">Expected breakdowns per day from historical frequency. Pre-stage tow/crane crews on the hottest cells to cut the median clearance time.</div>
+      <div style="overflow:auto"><table class="heat" id="fcHeat"></table></div>
+    </div>
+  </section>
+
+  <!-- ============ RIGOUR ============ -->
+  <section id="view-rg" role="tabpanel" aria-labelledby="tab-rg" class="hidden">
+    <div class="panel">
+      <h2>Does the model hold up out-of-sample? <span class="fact">HELD-OUT TEST</span></h2>
+      <div class="cap" id="rgCap"></div>
+      <div class="rgGrid">
+        <div class="rgCard">
+          <h3>Hotspot ranking — precision@k</h3>
+          <p class="rgSub" id="rgHotSub"></p>
+          <div id="rgPk"></div>
+          <div class="rgBig"><span id="rgSpear"></span><small>Spearman rank correlation, first half vs second half</small></div>
+        </div>
+        <div class="rgCard">
+          <h3>Breakdown forecast — mean abs. error</h3>
+          <p class="rgSub" id="rgFcSub"></p>
+          <div class="vs" id="rgMae"></div>
+          <div class="rgBig"><span id="rgImp"></span><small>lower error than a naive city-average baseline</small></div>
+        </div>
+      </div>
+      <div class="panel" style="background:var(--ink3);margin-top:14px">
+        <h3 style="font-size:14px">Why this matters to deployment</h3>
+        <p class="rgSub" id="rgRepeat" style="margin-top:8px"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="foot"></footer>
+
+<script src="app_data.js"></script>
+<script>
+"use strict";
+const D = window.PRAVAHA;
+if(!D){document.body.innerHTML='<p style="padding:40px;font-family:sans-serif">Run <code>python src/pipeline.py</code> first — app_data.js is missing.</p>';throw new Error('no data');}
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n>=1000?(n).toLocaleString('en-IN'):String(n);
+const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- colour scale: teal -> amber -> coral by pressure 0..100 ---------- */
+function hex(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+const C_TEAL=hex('#2dd4bf'),C_AMBER=hex('#f5b105'),C_CORAL=hex('#fb6a5e');
+function mix(a,b,t){return a.map((v,i)=>Math.round(v+(b[i]-v)*t));}
+function pressColor(p){p=Math.max(0,Math.min(100,p))/100;
+  const c = p<.5 ? mix(C_TEAL,C_AMBER,p/.5) : mix(C_AMBER,C_CORAL,(p-.5)/.5);
+  return `rgb(${c[0]},${c[1]},${c[2]})`;}
+
+/* ---------- live pressure recompute (weights exposed) ---------- */
+let weights={cost:.50,blindness:.30,volume:.20};
+function normWeights(){const s=weights.cost+weights.blindness+weights.volume||1;
+  return {cost:weights.cost/s,blindness:weights.blindness/s,volume:weights.volume/s};}
+function bandOfficers(p){return p>=85?3:p>=60?2:1;}
+function recompute(){
+  const w=normWeights();
+  D.junctions.forEach(j=>{
+    j.pressure = 100*(w.cost*j.norm_cost + w.blindness*j.blindness + w.volume*j.norm_volume);
+    j.officers_required = bandOfficers(j.pressure);
+  });
+  D.junctions.sort((a,b)=>b.pressure-a.pressure);
+}
+
+/* ---------- projection ---------- */
+let PROJ=null;
+function buildProj(w,h){
+  const pts=[...D.junctions.map(j=>[j.lat,j.lon]),...D.phantom.map(p=>[p.lat,p.lon]),...D.scatter];
+  let la0=1e9,la1=-1e9,lo0=1e9,lo1=-1e9;
+  pts.forEach(([la,lo])=>{la0=Math.min(la0,la);la1=Math.max(la1,la);lo0=Math.min(lo0,lo);lo1=Math.max(lo1,lo);});
+  const pad=40, mlat=(la1-la0)*.04, mlon=(lo1-lo0)*.04;
+  la0-=mlat;la1+=mlat;lo0-=mlon;lo1+=mlon;
+  // keep aspect ratio honest at this latitude
+  const latMid=(la0+la1)/2, kx=Math.cos(latMid*Math.PI/180);
+  const spanX=(lo1-lo0)*kx, spanY=(la1-la0);
+  const sc=Math.min((w-2*pad)/spanX,(h-2*pad)/spanY);
+  const ox=(w-spanX*sc)/2, oy=(h-spanY*sc)/2;
+  PROJ={x:lo=>ox+(lo-lo0)*kx*sc, y:la=>oy+(la1-la)*sc};
+}
+
+/* ---------- map ---------- */
+const cv=$('#map'),ctx=cv.getContext('2d');let DPR=1,selected=null,hover=null,nodeXY=[];
+function sizeMap(){
+  DPR=Math.min(devicePixelRatio||1,2);
+  const r=cv.getBoundingClientRect();
+  cv.width=r.width*DPR;cv.height=r.height*DPR;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  buildProj(r.width,r.height);drawMap();
+}
+let pulse=0;
+function drawMap(){
+  const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);
+  // scatter
+  if($('#tgScatter').checked){
+    ctx.fillStyle='rgba(120,150,200,.13)';
+    D.scatter.forEach(([la,lo])=>{ctx.fillRect(PROJ.x(lo),PROJ.y(la),1.4,1.4);});
+  }
+  // phantom rings
+  if($('#tgPhantom').checked){
+    D.phantom.forEach(p=>{
+      const x=PROJ.x(p.lon),y=PROJ.y(p.lat);
+      const base=14+Math.min(p.n/300,16);
+      for(let k=0;k<2;k++){
+        const rr=base+(reduced?0:(pulse+k*0.5)%1)*16;
+        ctx.beginPath();ctx.arc(x,y,rr,0,7);ctx.setLineDash([5,5]);
+        ctx.strokeStyle=`rgba(251,106,94,${0.5-((rr-base)/30)})`;ctx.lineWidth=1.6;ctx.stroke();
+      }
+      ctx.setLineDash([]);
+    });
+  }
+  // junction nodes
+  nodeXY=[];
+  D.junctions.forEach(j=>{
+    const x=PROJ.x(j.lon),y=PROJ.y(j.lat);
+    const rad=3.2+Math.log10(j.n)*2.1;
+    nodeXY.push({j,x,y,rad});
+  });
+  // draw low pressure first so hot nodes sit on top
+  nodeXY.slice().sort((a,b)=>a.j.pressure-b.j.pressure).forEach(({j,x,y,rad})=>{
+    ctx.beginPath();ctx.arc(x,y,rad,0,7);
+    ctx.fillStyle=pressColor(j.pressure);
+    ctx.globalAlpha=.92;ctx.fill();ctx.globalAlpha=1;
+    if(j.pressure>=85){ctx.lineWidth=1;ctx.strokeStyle='rgba(255,180,120,.6)';ctx.stroke();}
+  });
+  // selection ring
+  if(selected){const n=nodeXY.find(o=>o.j===selected);if(n){
+    ctx.beginPath();ctx.arc(n.x,n.y,n.rad+5,0,7);ctx.strokeStyle='#f5b105';ctx.lineWidth=2.2;ctx.stroke();}}
+}
+function tickPulse(){if(reduced)return;pulse=(pulse+0.012)%1;if($('#tgPhantom').checked&&$('#view-cc').offsetParent)drawMap();requestAnimationFrame(tickPulse);}
+
+function nearest(mx,my){let best=null,bd=1e9;
+  nodeXY.forEach(o=>{const d=Math.hypot(o.x-mx,o.y-my);if(d<o.rad+6&&d<bd){bd=d;best=o;}});return best;}
+cv.addEventListener('mousemove',e=>{
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  const n=nearest(mx,my);hover=n?n.j:null;
+  const tip=$('#tip');
+  if(n){tip.style.opacity=1;
+    tip.innerHTML=`<b>${n.j.name}</b>
+      <div class="row">Pressure<span>${n.j.pressure.toFixed(1)}</span></div>
+      <div class="row">Evening caught<span>${n.j.evening_share}%</span></div>
+      <div class="row">Volume<span>${fmt(n.j.n)}</span></div>
+      <div class="row">Est. recovery<span>${fmt(Math.round(n.j.recoverable_vhr_week))} v-hr/wk</span></div>
+      <div class="row">Top offence<span>${n.j.top_violation}</span></div>`;
+    let tx=mx+16,ty=my+14;if(tx>r.width-250)tx=mx-250;if(ty>r.height-150)ty=my-150;
+    tip.style.left=tx+'px';tip.style.top=ty+'px';cv.style.cursor='pointer';
+  }else{tip.style.opacity=0;cv.style.cursor='crosshair';}
+});
+cv.addEventListener('mouseleave',()=>{$('#tip').style.opacity=0;});
+cv.addEventListener('click',e=>{
+  const r=cv.getBoundingClientRect();const n=nearest(e.clientX-r.left,e.clientY-r.top);
+  if(n){select(n.j,true);} });
+
+/* ---------- priority queue ---------- */
+function renderQueue(){
+  const q=$('#queue');q.innerHTML='';
+  D.junctions.forEach((j,i)=>{
+    const el=document.createElement('div');el.className='q'+(j===selected?' sel':'');
+    el.tabIndex=0;el.setAttribute('role','button');
+    el.innerHTML=`<div class="rank">${i+1}</div>
+      <div class="dot" style="background:${pressColor(j.pressure)}"></div>
+      <div class="nm">${j.name}<small>${fmt(j.n)} viol · ${j.evening_share}% evening · ${Math.round(j.recoverable_vhr_week)} v-hr/wk est</small></div>
+      <div class="pr" style="color:${pressColor(j.pressure)}">${j.pressure.toFixed(0)}</div>`;
+    const act=()=>select(j,false);
+    el.addEventListener('click',act);
+    el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();act();}});
+    j._el=el;q.appendChild(el);
+  });
+}
+function select(j,fromMap){
+  selected=j;drawMap();
+  $$('.q').forEach(e=>e.classList.remove('sel'));
+  if(j._el){j._el.classList.add('sel');
+    if(!fromMap===false||fromMap) j._el.scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'});}
+}
+
+/* ---------- blind clock ---------- */
+function renderClock(){
+  const svg=$('#clock'),cx=160,cy=160,R=132,r0=34;const by=D.clock.by_hour;
+  const max=Math.max(...by);const ev=new Set();for(let h=D.clock.evening_hours[0];h<=D.clock.evening_hours[D.clock.evening_hours.length-1];h++)ev.add(h);
+  let s='';
+  // evening wedge backdrop
+  for(let h=0;h<24;h++){
+    const a0=(h/24)*2*Math.PI-Math.PI/2, a1=((h+1)/24)*2*Math.PI-Math.PI/2;
+    const len=r0+(by[h]/max)*(R-r0);
+    const big=0;
+    const p=(rad,a)=>[cx+rad*Math.cos(a),cy+rad*Math.sin(a)];
+    const [x0,y0]=p(r0,a0),[x1,y1]=p(r0,a1),[x2,y2]=p(len,a1),[x3,y3]=p(len,a0);
+    const col=ev.has(h)?'#fb6a5e':'#2dd4bf';
+    const op=ev.has(h)?1:.62;
+    s+=`<path d="M${x0} ${y0} L${x3} ${y3} A${len} ${len} 0 0 1 ${x2} ${y2} L${x1} ${y1} A${r0} ${r0} 0 0 0 ${x0} ${y0} Z" fill="${col}" opacity="${op}"/>`;
+  }
+  // evening arc highlight ring
+  const ea0=(15/24)*2*Math.PI-Math.PI/2, ea1=(22/24)*2*Math.PI-Math.PI/2;
+  const pa=(rad,a)=>`${cx+rad*Math.cos(a)} ${cy+rad*Math.sin(a)}`;
+  s+=`<path d="M${pa(R+8,ea0)} A${R+8} ${R+8} 0 0 1 ${pa(R+8,ea1)}" fill="none" stroke="#fb6a5e" stroke-width="3" stroke-linecap="round"/>`;
+  // hour ticks
+  for(let h=0;h<24;h+=3){const a=(h/24)*2*Math.PI-Math.PI/2;
+    s+=`<text x="${cx+(R+20)*Math.cos(a)}" y="${cy+(R+20)*Math.sin(a)+4}" fill="#8da0c0" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">${h}</text>`;}
+  s+=`<circle cx="${cx}" cy="${cy}" r="${r0-3}" fill="#0a1020" stroke="#23304f"/>`;
+  s+=`<text x="${cx}" y="${cy-4}" fill="#fb6a5e" font-size="22" font-family="Space Grotesk,sans-serif" font-weight="700" text-anchor="middle">${D.clock.city_evening_share_pct}%</text>`;
+  s+=`<text x="${cx}" y="${cy+13}" fill="#8da0c0" font-size="9" text-anchor="middle">3–9pm caught</text>`;
+  svg.innerHTML=s;
+  $('#clockCap').innerHTML=`Only <b>${D.clock.city_evening_share_pct}%</b> of ${fmt(D.clock.total)} violations are logged in the 3–9pm window — when congestion peaks. The objection "evenings are just quiet" is killed by the two junctions where someone <i>does</i> watch:`;
+  const box=$('#coveredBox');box.innerHTML='';
+  D.clock.covered_junctions.forEach(c=>{
+    const el=document.createElement('div');el.className='c';
+    el.innerHTML=`<div class="pc">${c.evening_share}%</div>${c.name}<br><span style="color:var(--mut2)">evenings · same logging system</span>`;
+    box.appendChild(el);
+  });
+}
+
+/* ---------- deployment: WHERE and WHEN ----------
+   Each officer works one shift (day or evening) at one junction. Current practice
+   follows tickets → day-only. Pravāha can buy evening-peak coverage too. */
+function shiftOptions(includeEvening){
+  const o=[];
+  D.junctions.forEach(j=>{
+    o.push({name:j.name,shift:'day',n:j.n,rec:j.rec_day_vhr_week,off:j.officers_required});
+    if(includeEvening)o.push({name:j.name,shift:'evening',n:j.n,rec:j.rec_evening_vhr_week,off:j.officers_required});
+  });
+  return o;
+}
+function greedy(opts,budget,keyFn){
+  const ord=[...opts].sort((a,b)=>keyFn(b)-keyFn(a));
+  let used=0,rec=0,eveRec=0,eveOff=0;const js=new Set();
+  for(const o of ord){if(used+o.off>budget)continue;used+=o.off;rec+=o.rec;js.add(o.name);
+    if(o.shift==='evening'){eveRec+=o.rec;eveOff+=o.off;}}
+  return {used,rec,eveRec,eveOff,junctions:js.size};
+}
+function renderDeploy(){
+  const N=+$('#officers').value;$('#offN').textContent=N;
+  const eveFirst=$('#tgEvening').checked;
+  const base=greedy(shiftOptions(false),N,o=>o.n);            // current practice: day-only by tickets
+  const potential=Math.round(D.kpis.evening_peak_potential_vhr_week);
+
+  if(!eveFirst){
+    // MODE 1 — Maximise recovery: total v-hr, smarter picks beat ticket count.
+    const prav=greedy(shiftOptions(true),N,o=>o.rec/Math.max(o.off,1));
+    const mx=Math.max(base.rec,prav.rec,1);
+    $('#baseFill').style.width=(base.rec/mx*100)+'%';$('#pravFill').style.width=(prav.rec/mx*100)+'%';
+    $('#baseV').textContent=fmt(Math.round(base.rec))+' v-hr/wk';
+    $('#pravV').textContent=fmt(Math.round(prav.rec))+' v-hr/wk';
+    $('#baseFill').textContent=Math.round(base.rec);$('#pravFill').textContent=Math.round(prav.rec);
+    const up=base.rec>0?(prav.rec-base.rec)/base.rec*100:0;
+    $('#upliftV').textContent=(up>=0?'+':'')+up.toFixed(1)+'%';
+    $('#upliftV').nextElementSibling.innerHTML='more v-hr recovered, same officers <span class="est">EST</span>';
+    $('#eveV').textContent=fmt(potential);
+    $('#eveV').parentElement.querySelector('.l').innerHTML='v-hr/week of evening-peak congestion current practice never staffs <span class="est">EST</span>';
+    $('#deployMeta').innerHTML=`Pravāha covers <b>${prav.junctions}</b> junctions vs current <b>${base.junctions}</b>, same ${N} officers.`;
+    $('#eveNote').innerHTML=`Beyond raw efficiency, the 16–22h peak holds <b>${fmt(potential)}</b> v-hr/week of congestion that current ticket-driven deployment never staffs. Tick <b>"Prioritise the evening peak"</b> to target it. <span class="est">EST</span>`;
+  }else{
+    // MODE 2 — Cover the evening peak: Pravāha vs current practice's structural ZERO.
+    const prav=greedy(shiftOptions(true),N,o=>(o.shift==='evening'?1e7:0)+o.rec/Math.max(o.off,1));
+    const mx=Math.max(prav.eveRec,1);
+    $('#baseFill').style.width='0%';$('#pravFill').style.width=(prav.eveRec/mx*100)+'%';
+    $('#baseV').textContent='0 v-hr/wk';$('#pravV').textContent=fmt(Math.round(prav.eveRec))+' v-hr/wk';
+    $('#baseFill').textContent='';$('#pravFill').textContent=Math.round(prav.eveRec);
+    $('#upliftV').textContent=fmt(Math.round(prav.eveRec));
+    $('#upliftV').nextElementSibling.innerHTML='evening-peak v-hr recovered vs current practice’s <b>0</b> <span class="est">EST</span>';
+    $('#eveV').textContent=prav.eveOff;
+    $('#eveV').parentElement.querySelector('.l').innerHTML='officers placed on the 16–22h peak — current practice places <b>0</b>';
+    $('#deployMeta').innerHTML=`Evening-peak mode: <b>${prav.eveOff}</b> of ${N} officers work the 16–22h window at the worst chokepoints.`;
+    $('#eveNote').innerHTML=`This is a policy choice: it trades some daytime recovery to cover the city’s worst congestion window — the one enforced at <b>0.85%</b> today. City-wide evening-peak load on the table: <b>${fmt(potential)}</b> v-hr/week. <span class="est">EST</span>`;
+  }
+}
+
+/* ---------- weights UI ---------- */
+function syncWeightOut(){
+  const w=normWeights();
+  $('#wcostO').textContent=Math.round(w.cost*100)+'%';
+  $('#wblindO').textContent=Math.round(w.blindness*100)+'%';
+  $('#wvolO').textContent=Math.round(w.volume*100)+'%';
+}
+function onWeights(){
+  weights={cost:+$('#wcost').value,blindness:+$('#wblind').value,volume:+$('#wvol').value};
+  syncWeightOut();recompute();drawMap();renderQueue();if(selected)select(selected,false);renderDeploy();
+}
+['wcost','wblind','wvol'].forEach(id=>$('#'+id).addEventListener('input',onWeights));
+$('#wreset').addEventListener('click',()=>{$('#wcost').value=50;$('#wblind').value=30;$('#wvol').value=20;onWeights();});
+
+/* ---------- KPI strip ---------- */
+function renderKPIs(){
+  const k=D.kpis;
+  const cards=[
+    {v:fmt(k.total_violations),l:'parking violations analysed',cls:''},
+    {v:k.evening_share_pct+'%',l:'caught in the 3–9pm window',cls:'alarm'},
+    {v:k.phantom_count,l:'phantom hotspots off the radar',cls:'warn'},
+    {v:'~'+fmt(k.uncaught_evening_est),l:'evening tickets uncaught (est.)',cls:'warn',est:true},
+  ];
+  $('#kpiStrip').innerHTML=cards.map(c=>`<div class="kpi ${c.cls}">
+    <div class="v">${c.v}</div><div class="l">${c.l} ${c.est?'<span class="est">EST</span>':'<span class="fact">DATA</span>'}</div></div>`).join('');
+  $('#src').innerHTML=`${D.meta.window_start} → ${D.meta.window_end} · ${fmt(D.kpis.total_violations)} violations + breakdowns · offline build`;
+  $('#foot').innerHTML=`Pravāha · Bengaluru Traffic Police + ASTraM data, ${D.meta.window_start}–${D.meta.window_end}. `+
+    `<span class="fact">DATA</span> = measured from source · <span class="est">EST</span> = modelled estimate (formula shown, weights adjustable). Runs fully offline — no map tiles.`;
+}
+
+/* ---------- forecast view ---------- */
+function renderForecast(){
+  const f=D.forecast;
+  $('#fcCap').innerHTML=`We don't forecast festivals (the data has &lt;200 true events). We forecast <b>vehicle breakdowns</b> — <b>${fmt(f.total_breakdowns)}</b> of them over ${f.n_days} days, clustered on Mysore, Bellary &amp; Tumkur Roads. <b style="color:var(--amber)">Mirror image of parking:</b> breakdowns peak overnight — <b>${f.early_share_pct}%</b> before 6am vs just <b>${f.evening_share_pct}%</b> in the 3–9pm window — an <i>overnight freight</i> problem. Median clearance <b>${f.overall_median_clearance_min} min</b>; pre-stage tow/crane crews on these corridors overnight to cut it.`;
+  let t=`<thead><tr><th>#</th><th>Corridor</th><th class="num">Breakdowns</th><th class="num">Per day <span class="est">EST</span></th><th class="num">Median clear (min)</th><th>Peak window</th></tr></thead><tbody>`;
+  f.corridors.forEach((c,i)=>{t+=`<tr><td class="num">${i+1}</td><td class="corr">${c.corridor}</td><td class="num">${fmt(c.total_breakdowns)}</td><td class="num">${c.per_day_est}</td><td class="num">${c.median_clearance_min??'—'}</td><td>${c.peak_daypart}</td></tr>`;});
+  $('#fcTable').innerHTML=t+'</tbody>';
+  // heat matrix
+  const dps=f.dayparts;const corrs=Object.keys(f.matrix);
+  let mxv=0;corrs.forEach(c=>dps.forEach(d=>{mxv=Math.max(mxv,f.matrix[c][d]||0);}));
+  let h=`<thead><tr><th>Corridor</th>`+dps.map(d=>`<th>${d}</th>`).join('')+`</tr></thead><tbody>`;
+  corrs.forEach(c=>{h+=`<tr><td class="corr">${c}</td>`+dps.map(d=>{
+    const v=f.matrix[c][d]||0;const t=mxv?v/mxv:0;
+    const col=`rgba(251,106,94,${0.08+t*0.85})`;
+    return `<td style="background:${col};color:${t>.5?'#0a1020':'#e8eef7'}">${v?v.toFixed(2):'·'}</td>`;}).join('')+`</tr>`;});
+  $('#fcHeat').innerHTML=h+'</tbody>';
+}
+
+/* ---------- impact translation ---------- */
+function renderImpact(){
+  const k=D.kpis;
+  const cards=[
+    {v:fmt(Math.round(k.total_recoverable_vhr_week)),l:'vehicle-hours/week recoverable across 137 chokepoints',cls:'teal'},
+    {v:fmt(k.commuter_hours_per_day),l:'commuter-hours saved per day (@ '+k.avg_occupancy+' people/vehicle)',cls:''},
+    {v:'₹'+k.rupees_crore_year+' cr',l:'commuter time value per year (@ ₹'+k.value_of_time_per_hour+'/hour)',cls:''},
+  ];
+  $('#impactRow').innerHTML=cards.map(c=>`<div class="it ${c.cls}"><div class="v">${c.v}</div><div class="l">${c.l}</div></div>`).join('');
+  $('#impactNote').innerHTML=`Conversion: v-hr/week × 52 × ${k.avg_occupancy} occupancy × ₹${k.value_of_time_per_hour} value-of-time. All three are <span class="est">ESTIMATES</span> — facts are the violation counts and the 0.85% blind window.`;
+}
+
+/* ---------- rigour view ---------- */
+function renderRigour(){
+  const bt=D.backtest;if(!bt)return;
+  const h=bt.hotspot,f=bt.forecast,r=bt.repeat;
+  $('#rgCap').innerHTML=`We split the five months in half by date and tested the model on data it had never seen. Two checks, in the metrics judges asked for — precision@k on the hotspot ranking and MAE on the breakdown forecast.`;
+  $('#rgHotSub').innerHTML=`Rank junctions by chronic cost on the <b>first</b> half (to ${h.split_date}); how many top-k reappear in the top-k of the unseen <b>second</b> half? ${h.junctions_evaluated} junctions evaluated.`;
+  $('#rgPk').innerHTML=h.precision_at_k.map(p=>`<div class="rgBar"><span class="lab">top ${p.k}</span><span class="tr"><span class="fl" style="width:${p.precision*100}%"></span></span><span class="vl">${(p.precision*100).toFixed(0)}% (${p.hits}/${p.k})</span></div>`).join('');
+  $('#rgSpear').textContent=h.spearman.toFixed(2);
+  if(f){
+    $('#rgFcSub').innerHTML=`Trained on the first ${f.train_days} days, predicted the held-out last ${f.test_days} (from ${f.split_date}) across ${f.cells} corridor×day-part cells.`;
+    const mx=Math.max(f.mae_model,f.mae_naive);
+    $('#rgMae').innerHTML=`<div class="rgMaeRow"><span>Pravāha model</span><span class="tr"><span class="fl" style="height:100%;width:${f.mae_model/mx*100}%;background:linear-gradient(90deg,var(--teal),var(--amber));display:block"></span></span><span class="vl mono">${f.mae_model}</span></div>
+    <div class="rgMaeRow"><span>Naive baseline</span><span class="tr"><span style="height:100%;width:${f.mae_naive/mx*100}%;background:#4a5b80;display:block"></span></span><span class="vl mono">${f.mae_naive}</span></div>`;
+    $('#rgImp').textContent=f.improvement_pct+'%';
+  }
+  $('#rgRepeat').innerHTML=`The chokepoints are <b>chronic, not random</b> — an 0.84 rank correlation across unseen months means yesterday's data reliably predicts tomorrow's hotspots, so pre-deployment is valid. Reinforcing it: <b>${fmt(r.repeat_plates)}</b> repeat vehicles (≥5 violations) account for <b>${r.repeat_plate_violation_share_pct}%</b> of all violations — concentrated, persistent pressure a targeted plan can actually move.`;
+}
+
+/* ---------- tabs ---------- */
+const VIEWS=['cc','fc','rg'];
+function showTab(which){
+  VIEWS.forEach(v=>{
+    $('#view-'+v).classList.toggle('hidden',v!==which);
+    $('#tab-'+v).setAttribute('aria-selected',v===which);
+  });
+  if(which==='cc')sizeMap();
+  if(which==='rg')renderRigour();
+}
+VIEWS.forEach(v=>$('#tab-'+v).addEventListener('click',()=>showTab(v)));
+
+/* ---------- toggles ---------- */
+$('#tgPhantom').addEventListener('change',drawMap);
+$('#tgScatter').addEventListener('change',drawMap);
+$('#officers').addEventListener('input',renderDeploy);
+$('#tgEvening').addEventListener('change',renderDeploy);
+
+/* ---------- init ---------- */
+recompute();renderKPIs();renderClock();renderQueue();renderForecast();renderRigour();renderImpact();syncWeightOut();
+addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(sizeMap,150);});
+sizeMap();renderDeploy();select(D.junctions[0],false);
+if(!reduced)requestAnimationFrame(tickPulse);
+</script>
+</body>
+</html>

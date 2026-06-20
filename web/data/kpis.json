@@ -1,0 +1,20 @@
+{
+  "total_violations": 298445,
+  "evening_share_pct": 0.85,
+  "evening_caught": 2551,
+  "covered_rate_pct": 13.1,
+  "uncaught_evening_est": 36645,
+  "phantom_count": 12,
+  "junction_count": 137,
+  "repeat_offenders": 3489,
+  "repeat_max": 55,
+  "total_recoverable_vhr_week": 8611.8,
+  "evening_peak_potential_vhr_week": 2718.9,
+  "median_clearance_min": 40.7,
+  "total_officers_required": 182,
+  "commuter_hours_per_day": 1968,
+  "rupees_per_year": 93145229,
+  "rupees_crore_year": 9.3,
+  "value_of_time_per_hour": 130,
+  "avg_occupancy": 1.6
+}

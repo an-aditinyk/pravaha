@@ -1,0 +1,37 @@
+{
+  "window_start": "2023-11-10",
+  "window_end": "2024-04-08",
+  "span_days": 151,
+  "weeks": 21.6,
+  "pressure_weights": {
+    "cost": 0.5,
+    "blindness": 0.3,
+    "volume": 0.2
+  },
+  "officer_bands": [
+    [
+      85,
+      3
+    ],
+    [
+      60,
+      2
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "recovery_factor": 0.9,
+  "evening_window": [
+    15,
+    21
+  ],
+  "bbox": {
+    "lat_min": 12.7,
+    "lat_max": 13.35,
+    "lon_min": 77.3,
+    "lon_max": 77.85
+  },
+  "generated_note": "All vehicle-hour figures are MODELLED ESTIMATES."
+}

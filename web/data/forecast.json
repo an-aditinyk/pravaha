@@ -1,0 +1,198 @@
+{
+  "dayparts": [
+    "Early (00\u201306)",
+    "Morning peak (06\u201310)",
+    "Midday (10\u201315)",
+    "Evening peak (15\u201321)",
+    "Night (21\u201324)"
+  ],
+  "n_days": 152,
+  "total_breakdowns": 4886,
+  "early_share_pct": 43.7,
+  "evening_share_pct": 3.4,
+  "overall_median_clearance_min": 40.7,
+  "corridors": [
+    {
+      "corridor": "Mysore Road",
+      "total_breakdowns": 562,
+      "per_day_est": 3.697,
+      "median_clearance_min": 38.2,
+      "peak_daypart": "Early (00\u201306)",
+      "peak_per_day_est": 1.625
+    },
+    {
+      "corridor": "Bellary Road 1",
+      "total_breakdowns": 449,
+      "per_day_est": 2.954,
+      "median_clearance_min": 36.7,
+      "peak_daypart": "Early (00\u201306)",
+      "peak_per_day_est": 1.184
+    },
+    {
+      "corridor": "Tumkur Road",
+      "total_breakdowns": 383,
+      "per_day_est": 2.52,
+      "median_clearance_min": 30.2,
+      "peak_daypart": "Early (00\u201306)",
+      "peak_per_day_est": 1.086
+    },
+    {
+      "corridor": "Bellary Road 2",
+      "total_breakdowns": 269,
+      "per_day_est": 1.77,
+      "median_clearance_min": 43.8,
+      "peak_daypart": "Early (00\u201306)",
+      "peak_per_day_est": 0.783
+    },
+    {
+      "corridor": "Old Madras Road",
+      "total_breakdowns": 184,
+      "per_day_est": 1.211,
+      "median_clearance_min": 35.6,
+      "peak_daypart": "Early (00\u201306)",
+      "peak_per_day_est": 0.559
+    },
+    {
+      "corridor": "Hosur Road",
+      "total_breakdowns": 170,
+      "per_day_est": 1.118,
+      "median_clearance_min": 49.0,
+      "peak_daypart": "Midday (10\u201315)",
+      "peak_per_day_est": 0.461
+    },
+    {
+      "corridor": "Magadi Road",
+      "total_breakdowns": 170,
+      "per_day_est": 1.118,
+      "median_clearance_min": 43.8,
+      "peak_daypart": "Midday (10\u201315)",
+      "peak_per_day_est": 0.428
+    },
+    {
+      "corridor": "ORR East 1",
+      "total_breakdowns": 154,
+      "per_day_est": 1.013,
+      "median_clearance_min": 39.9,
+      "peak_daypart": "Early (00\u201306)",
+      "peak_per_day_est": 0.546
+    },
+    {
+      "corridor": "ORR North 1",
+      "total_breakdowns": 153,
+      "per_day_est": 1.007,
+      "median_clearance_min": 36.7,
+      "peak_daypart": "Early (00\u201306)",
+      "peak_per_day_est": 0.513
+    },
+    {
+      "corridor": "ORR North 2",
+      "total_breakdowns": 147,
+      "per_day_est": 0.967,
+      "median_clearance_min": 41.7,
+      "peak_daypart": "Early (00\u201306)",
+      "peak_per_day_est": 0.408
+    },
+    {
+      "corridor": "ORR West 1",
+      "total_breakdowns": 105,
+      "per_day_est": 0.691,
+      "median_clearance_min": 51.1,
+      "peak_daypart": "Early (00\u201306)",
+      "peak_per_day_est": 0.296
+    },
+    {
+      "corridor": "West of Chord Road",
+      "total_breakdowns": 105,
+      "per_day_est": 0.691,
+      "median_clearance_min": 32.7,
+      "peak_daypart": "Early (00\u201306)",
+      "peak_per_day_est": 0.349
+    }
+  ],
+  "matrix": {
+    "Mysore Road": {
+      "Early (00\u201306)": 1.625,
+      "Morning peak (06\u201310)": 0.941,
+      "Midday (10\u201315)": 1.039,
+      "Evening peak (15\u201321)": 0.046,
+      "Night (21\u201324)": 0.046
+    },
+    "Bellary Road 1": {
+      "Early (00\u201306)": 1.184,
+      "Morning peak (06\u201310)": 0.711,
+      "Midday (10\u201315)": 0.862,
+      "Evening peak (15\u201321)": 0.164,
+      "Night (21\u201324)": 0.033
+    },
+    "Tumkur Road": {
+      "Early (00\u201306)": 1.086,
+      "Morning peak (06\u201310)": 0.684,
+      "Midday (10\u201315)": 0.572,
+      "Evening peak (15\u201321)": 0.132,
+      "Night (21\u201324)": 0.046
+    },
+    "Bellary Road 2": {
+      "Early (00\u201306)": 0.783,
+      "Morning peak (06\u201310)": 0.309,
+      "Midday (10\u201315)": 0.546,
+      "Evening peak (15\u201321)": 0.099,
+      "Night (21\u201324)": 0.033
+    },
+    "Old Madras Road": {
+      "Early (00\u201306)": 0.559,
+      "Morning peak (06\u201310)": 0.27,
+      "Midday (10\u201315)": 0.342,
+      "Evening peak (15\u201321)": 0.033,
+      "Night (21\u201324)": 0.007
+    },
+    "Hosur Road": {
+      "Early (00\u201306)": 0.447,
+      "Morning peak (06\u201310)": 0.132,
+      "Midday (10\u201315)": 0.461,
+      "Evening peak (15\u201321)": 0.046,
+      "Night (21\u201324)": 0.033
+    },
+    "Magadi Road": {
+      "Early (00\u201306)": 0.421,
+      "Morning peak (06\u201310)": 0.27,
+      "Midday (10\u201315)": 0.428,
+      "Evening peak (15\u201321)": 0.0,
+      "Night (21\u201324)": 0.0
+    },
+    "ORR East 1": {
+      "Early (00\u201306)": 0.546,
+      "Morning peak (06\u201310)": 0.23,
+      "Midday (10\u201315)": 0.171,
+      "Evening peak (15\u201321)": 0.02,
+      "Night (21\u201324)": 0.046
+    },
+    "ORR North 1": {
+      "Early (00\u201306)": 0.513,
+      "Morning peak (06\u201310)": 0.204,
+      "Midday (10\u201315)": 0.25,
+      "Evening peak (15\u201321)": 0.02,
+      "Night (21\u201324)": 0.02
+    },
+    "ORR North 2": {
+      "Early (00\u201306)": 0.408,
+      "Morning peak (06\u201310)": 0.217,
+      "Midday (10\u201315)": 0.211,
+      "Evening peak (15\u201321)": 0.079,
+      "Night (21\u201324)": 0.053
+    },
+    "ORR West 1": {
+      "Early (00\u201306)": 0.296,
+      "Morning peak (06\u201310)": 0.164,
+      "Midday (10\u201315)": 0.224,
+      "Evening peak (15\u201321)": 0.007,
+      "Night (21\u201324)": 0.0
+    },
+    "West of Chord Road": {
+      "Early (00\u201306)": 0.349,
+      "Morning peak (06\u201310)": 0.112,
+      "Midday (10\u201315)": 0.217,
+      "Evening peak (15\u201321)": 0.007,
+      "Night (21\u201324)": 0.007
+    }
+  }
+}
